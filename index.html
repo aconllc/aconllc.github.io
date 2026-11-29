@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!--
+  LANDING — Taller gratis "IA para tu Negocio" (registro + pre-calificación)
+  PUBLICADA 2026-11-28 en GitHub Pages: https://aconllc.github.io/
+  Captura: FormSubmit → leads llegan a aconllc@gmail.com (verificado con prueba real).
+  Parámetro de imán: ?iman=mapa | ?iman=prompts (preselecciona el regalo).
+  Fecha aprobada del primer taller: sábado 9 de enero de 2027, Phoenix + Zoom.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para tu Negocio — Taller gratis para dueños de negocios | Phoenix</title>
+<meta name="description" content="Taller gratis de 2 horas, en español, sábado 9 de enero de 2027 en Phoenix y por Zoom. Sales con un plan de inteligencia artificial para TU negocio y tus primeras tareas ya funcionando. Sin tecnicismos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#182230; --muted:#5a6572; --bg:#f6f4ee; --card:#ffffff;
+    --brand:#0e6b4f; --brand-dark:#083f30; --brand-mid:#0b5741; --accent:#f2b33d; --accent-dark:#d99a1f;
+    --line:#e3ded2; --radius:16px;
+    --shadow:0 1px 2px rgba(16,42,32,.05),0 12px 32px -12px rgba(16,42,32,.18);
+    --shadow-lg:0 2px 4px rgba(16,42,32,.06),0 24px 48px -16px rgba(8,63,48,.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.6; font-size:17px;
+       -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:"Sora",sans-serif; letter-spacing:-.01em;}
+  .wrap{max-width:700px; margin:0 auto; padding:0 20px;}
+  /* HERO */
+  .hero{position:relative; overflow:hidden; color:#fff; padding:58px 0 52px;
+        background:linear-gradient(155deg,#062e23 0%,var(--brand-dark) 38%,var(--brand) 78%,#12805f 100%);}
+  .hero::before{content:""; position:absolute; inset:-40%;
+        background:radial-gradient(circle at 78% 18%, rgba(242,179,61,.28), transparent 42%),
+                   radial-gradient(circle at 12% 88%, rgba(255,255,255,.10), transparent 45%);
+        animation:glow 11s ease-in-out infinite alternate;}
+  @keyframes glow{from{transform:translate3d(-2%,-1%,0) scale(1);} to{transform:translate3d(2%,2%,0) scale(1.06);}}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero .tag{display:inline-block; background:var(--accent); color:#231a05; font-weight:700;
+        font-size:13px; letter-spacing:.5px; padding:6px 14px; border-radius:999px; margin-bottom:18px;
+        text-transform:uppercase; box-shadow:0 6px 18px -6px rgba(242,179,61,.7);}
+  .hero h1{font-size:34px; line-height:1.16; font-weight:800; margin-bottom:16px; max-width:600px;}
+  .hero h1 .hl{color:var(--accent);}
+  .hero p{font-size:18.5px; opacity:.96; margin-bottom:12px; max-width:590px;}
+  .hero .small{font-size:15.5px; opacity:.85; max-width:590px;}
+  .hero .datepill{display:inline-flex; align-items:center; gap:9px; margin-top:20px;
+        background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); backdrop-filter:blur(4px);
+        padding:9px 16px; border-radius:999px; font-weight:600; font-size:15.5px;}
+  .hero .datepill b{color:var(--accent);}
+  /* SECTIONS */
+  section{padding:38px 0 6px;}
+  h2{font-size:25px; line-height:1.25; margin-bottom:14px; font-weight:700;}
+  p.lead{color:var(--muted); margin-bottom:16px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        padding:24px; margin-bottom:18px; box-shadow:var(--shadow);}
+  ul.checks{list-style:none;}
+  ul.checks li{padding:10px 0 10px 36px; position:relative; border-bottom:1px dashed var(--line);}
+  ul.checks li:last-child{border-bottom:none;}
+  ul.checks li::before{content:"✓"; position:absolute; left:2px; top:10px; width:22px; height:22px;
+        background:var(--brand); color:#fff; border-radius:50%; font-size:13px; font-weight:800;
+        display:flex; align-items:center; justify-content:center;}
+  .cols{display:grid; gap:14px;}
+  @media(min-width:560px){ .cols{grid-template-columns:1fr 1fr;} .hero h1{font-size:42px;} }
+  .yes h3{color:var(--brand-dark); margin-bottom:8px; font-size:18px;}
+  .no h3{color:#9a3b2e; margin-bottom:8px; font-size:18px;}
+  .yes ul,.no ul{margin-left:18px;}
+  .yes li,.no li{margin-bottom:6px;}
+  /* Reveal on scroll */
+  .rv{opacity:0; transform:translateY(14px); transition:opacity .6s ease,transform .6s ease;}
+  .rv.on{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){ .rv{opacity:1; transform:none; transition:none;} .hero::before{animation:none;} }
+  /* FORM */
+  .form-card{background:var(--card); border:2px solid var(--brand); border-radius:20px;
+        padding:28px 22px; margin:12px 0 28px; box-shadow:var(--shadow-lg);}
+  .form-card h2{margin-bottom:6px;}
+  label{display:block; font-weight:600; margin:16px 0 6px;}
+  label .opt{font-weight:400; color:var(--muted); font-size:14px;}
+  .hint{font-size:14px; color:var(--muted); margin-top:2px;}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+        width:100%; padding:13px; border:1px solid #c9c2b2; border-radius:11px;
+        font-size:16px; background:#fff; color:var(--ink); font-family:inherit;
+        transition:border-color .15s ease, box-shadow .15s ease;}
+  input:focus,select:focus,textarea:focus{outline:none; border-color:var(--brand);
+        box-shadow:0 0 0 3px rgba(14,107,79,.18);}
+  textarea{min-height:64px; resize:vertical;}
+  fieldset{border:none; margin-top:16px;}
+  legend{font-weight:600; margin-bottom:6px;}
+  .choice{display:flex; align-items:flex-start; gap:10px; padding:10px 12px;
+        border:1px solid var(--line); border-radius:11px; margin-bottom:8px; cursor:pointer;
+        font-weight:400; transition:border-color .15s ease, background .15s ease;}
+  .choice:hover{border-color:var(--brand); background:#f2f8f5;}
+  .choice input{margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--brand);}
+  .choice small{display:block; color:var(--muted);}
+  .hidden-field{display:none;}
+  .consent{display:flex; gap:10px; align-items:flex-start; margin-top:20px; font-size:15px;}
+  .consent input{margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--brand);}
+  button.cta{width:100%; margin-top:22px; background:linear-gradient(180deg,#12805f,var(--brand));
+        color:#fff; border:none; font-family:"Sora",sans-serif;
+        font-size:19px; font-weight:700; padding:17px; border-radius:13px; cursor:pointer;
+        box-shadow:0 14px 28px -10px rgba(14,107,79,.55);
+        transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;}
+  button.cta:hover{transform:translateY(-2px); filter:brightness(1.05);
+        box-shadow:0 20px 34px -12px rgba(14,107,79,.6);}
+  button.cta:active{transform:translateY(0);}
+  button.cta[disabled]{opacity:.65; cursor:wait; transform:none;}
+  .privacy{font-size:13.5px; color:var(--muted); margin-top:12px; text-align:center;}
+  /* FAQ */
+  details{border-bottom:1px solid var(--line); padding:13px 2px;}
+  summary{font-weight:600; cursor:pointer;}
+  details p{color:var(--muted); margin-top:6px;}
+  /* THANKS */
+  #gracias{display:none; text-align:center; padding:14px 4px;}
+  #gracias .big{font-size:52px;}
+  .download-btn{display:block; background:linear-gradient(180deg,#ffc95e,var(--accent)); color:#231a05; font-weight:800;
+        text-decoration:none; padding:16px; border-radius:13px; margin:16px 0 10px; font-size:18px;
+        font-family:"Sora",sans-serif; box-shadow:0 14px 28px -10px rgba(217,154,31,.55);
+        transition:transform .15s ease;}
+  .download-btn:hover{transform:translateY(-2px);}
+  footer{padding:30px 0 42px; color:var(--muted); font-size:14px; text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Taller gratis · En español · Phoenix + Zoom</span>
+    <h1>Sal del taller con un plan de <span class="hl">inteligencia artificial</span> para TU negocio</h1>
+    <p>En 2 horas, con tu celular y tu negocio real: descubres cuántas horas pierdes cada semana en tareas repetitivas… y dejas las primeras ya funcionando solas.</p>
+    <p class="small">Sin tecnicismos. Sin venderte humo. Pensado para dueños de negocios locales: plomería, roofing, aire acondicionado, landscaping, restaurantes, talleres y servicios en casa.</p>
+    <div class="datepill">📅 Primer taller: <b>sábado 9 de enero de 2027</b> · Phoenix y por Zoom</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= QUÉ TE LLEVAS ================= -->
+  <section class="rv">
+    <h2>¿Qué te llevas del taller?</h2>
+    <div class="card">
+      <ul class="checks">
+        <li><strong>Tu número, en papel:</strong> llenas tu Mapa de Horas Perdidas y sabes exactamente cuántas horas a la semana se te van en mensajes, cotizaciones, recordatorios y papeleo.</li>
+        <li><strong>Práctica de verdad, no plática:</strong> con tu celular, paso a paso y sin poder "romper nada", haces que la IA conteste una reseña real de tu negocio y te escriba un texto de cotización.</li>
+        <li><strong>3 cosas funcionando al salir:</strong> la respuesta a reseñas, el recordatorio que baja las citas perdidas y el mensaje de seguimiento para cotizaciones que se enfrían.</li>
+        <li><strong>Tu Kit de Diagnóstico:</strong> un cuaderno corto para mapear cómo trabaja tu negocio — quién hace qué y cuánto tarda — y ver tus 3 primeras oportunidades con la IA ya marcadas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PARA QUIÉN ================= -->
+  <section class="rv">
+    <h2>¿Es para ti?</h2>
+    <div class="cols">
+      <div class="card yes">
+        <h3>Sí es para ti si…</h3>
+        <ul>
+          <li>Tienes un negocio y tú mismo contestas mensajes, haces cotizaciones y persigues pagos.</li>
+          <li>Terminas el día trabajando en la noche lo que no alcanzaste en el día.</li>
+          <li>No sabes de tecnología, pero sí sabes que pierdes tiempo.</li>
+          <li>Quieres verlo funcionando en TU negocio, no en ejemplos de otros.</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>No tienes negocio ni piensas abrir uno pronto.</li>
+          <li>Buscas hacerte rico rápido sin trabajar. Esto es un sistema de trabajo, no magia.</li>
+          <li>Ya tienes todo automatizado y un equipo que se encarga de esto por ti.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORMULARIO ================= -->
+  <section id="registro">
+    <div class="form-card">
+      <h2>Aparta tu lugar gratis</h2>
+      <p class="lead">Llena esto (2 minutos). Al enviarlo, recibes tu regalo al instante y te confirmamos tu lugar por WhatsApp. El taller es el <strong>sábado 9 de enero de 2027</strong>, en Phoenix y por Zoom — los grupos son chicos porque el taller es práctico.</p>
+
+      <form method="POST" action="https://formsubmit.co/aconllc@gmail.com" id="form-registro">
+        <input type="hidden" name="_subject" value="Nuevo registro — Taller IA para tu Negocio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://aconllc.github.io/?gracias=1">
+        <p class="hidden-field"><label>No llenar: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+
+        <label for="f-nombre">Tu nombre</label>
+        <input type="text" id="f-nombre" name="nombre" required autocomplete="name" placeholder="Ej.: Juan Pérez">
+
+        <label for="f-whatsapp">Tu WhatsApp <span class="opt">(a este número te confirmamos)</span></label>
+        <input type="tel" id="f-whatsapp" name="whatsapp" required autocomplete="tel" placeholder="Ej.: 602 555 0134">
+
+        <label for="f-correo">Tu correo</label>
+        <input type="email" id="f-correo" name="correo" required autocomplete="email" placeholder="Ej.: juan@minegocio.com">
+
+        <label for="f-giro">¿A qué se dedica tu negocio?</label>
+        <input type="text" id="f-giro" name="giro" required placeholder="Ej.: plomería, restaurante, landscaping…">
+
+        <label for="f-personas">¿Cuántas personas trabajan contigo, contándote a ti?</label>
+        <select id="f-personas" name="personas" required>
+          <option value="">Elige una opción…</option>
+          <option value="solo-yo">Solo yo</option>
+          <option value="2-5">De 2 a 5 personas</option>
+          <option value="6-10">De 6 a 10 personas</option>
+          <option value="mas-de-10">Más de 10 personas</option>
+        </select>
+
+        <fieldset>
+          <legend>¿Qué apps usas hoy para tu trabajo?</legend>
+          <p class="hint">Marca todas las que uses, aunque sea poquito. Si no usas ninguna, marca "Ninguna" — no pasa nada, para eso es el taller.</p>
+          <label class="choice"><input type="checkbox" name="apps" value="whatsapp-business"> WhatsApp Business</label>
+          <label class="choice"><input type="checkbox" name="apps" value="facebook-instagram"> Facebook / Instagram</label>
+          <label class="choice"><input type="checkbox" name="apps" value="google"> Google (mapa, reseñas o correo)</label>
+          <label class="choice"><input type="checkbox" name="apps" value="excel-sheets"> Excel o Google Sheets</label>
+          <label class="choice"><input type="checkbox" name="apps" value="crm"> Un CRM <small>Un CRM es un programa para llevar la lista de tus clientes y darles seguimiento.</small></label>
+          <label class="choice"><input type="checkbox" name="apps" value="otra"> Otra: <input type="text" name="apps-otra-cual" placeholder="¿cuál?" style="flex:1; padding:6px;"></label>
+          <label class="choice"><input type="checkbox" name="apps" value="ninguna"> Ninguna</label>
+        </fieldset>
+
+        <label for="f-herramientas">¿Qué herramientas o sistemas usas para cobrar, agendar citas o llevar a tus clientes?</label>
+        <p class="hint">Ejemplos: "cobro con Square", "agendo en Google Calendar", "todo en un cuaderno", "los clientes los llevo en mi cabeza". Escribe lo que sea verdad.</p>
+        <textarea id="f-herramientas" name="herramientas" placeholder="Ej.: cobro con tarjeta y efectivo, las citas las anoto en un cuaderno…"></textarea>
+
+        <fieldset>
+          <legend>¿Tienes asistente virtual o alguien que te ayude con los mensajes o las redes?</legend>
+          <p class="hint">Un asistente virtual es una persona que te ayuda a distancia: contesta mensajes, agenda, publica en redes.</p>
+          <label class="choice"><input type="radio" name="asistente" value="si" id="asistente-si"> Sí, tengo ayuda</label>
+          <label class="choice"><input type="radio" name="asistente" value="no"> No, todo lo hago yo</label>
+          <label class="choice"><input type="radio" name="asistente" value="no-se"> No sé qué es eso</label>
+        </fieldset>
+
+        <div id="campo-que-hace" style="display:none;">
+          <label for="f-que-hace">¿Qué hace esa persona por ti? <span class="opt">(contesta mensajes, agenda, publica…)</span></label>
+          <input type="text" id="f-que-hace" name="asistente-que-hace" placeholder="Ej.: contesta el WhatsApp y agenda las citas">
+        </div>
+
+        <label for="f-dolor">¿Qué tarea te quita más tiempo cada semana?</label>
+        <p class="hint">La que más coraje te da. Esa es la primera que atacamos en el taller.</p>
+        <input type="text" id="f-dolor" name="tarea-mas-tiempo" required placeholder="Ej.: hacer cotizaciones en la noche">
+
+        <label for="f-ingresos">¿Cuánto dinero entra a tu negocio cada mes? <span class="opt">(marca un rango, no la cifra exacta)</span></label>
+        <p class="hint">Lo preguntamos para recomendarte solo lo que tu negocio sí puede pagar. Nada más.</p>
+        <select id="f-ingresos" name="rango-ingresos" required>
+          <option value="">Elige un rango…</option>
+          <option value="menos-5k">Menos de $5,000 al mes</option>
+          <option value="5k-15k">De $5,000 a $15,000 al mes</option>
+          <option value="15k-40k">De $15,000 a $40,000 al mes</option>
+          <option value="40k-100k">De $40,000 a $100,000 al mes</option>
+          <option value="mas-100k">Más de $100,000 al mes</option>
+          <option value="prefiero-no-decir">Prefiero no decirlo</option>
+        </select>
+
+        <fieldset>
+          <legend>Tu regalo gratis, ahorita mismo:</legend>
+          <label class="choice"><input type="radio" name="iman" value="mapa" id="iman-mapa" checked> <span><strong>Mapa de Horas Perdidas</strong><small>La hoja para descubrir cuántas horas pierdes a la semana y el primer paso para recuperarlas.</small></span></label>
+          <label class="choice"><input type="radio" name="iman" value="prompts" id="iman-prompts"> <span><strong>30 Prompts listos para copiar</strong><small>El texto exacto para pedirle a la IA reseñas, cotizaciones, recordatorios y más — copiar, pegar y usar.</small></span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>¿Dónde quieres tu lugar?</legend>
+          <label class="choice"><input type="radio" name="modalidad" value="presencial" checked> Presencial en Phoenix</label>
+          <label class="choice"><input type="radio" name="modalidad" value="zoom"> Por Zoom, desde mi casa o negocio</label>
+        </fieldset>
+
+        <label for="f-direccion">Tu dirección de correo físico <span class="opt">(opcional — para enviarte tu Kit impreso por correo)</span></label>
+        <input type="text" id="f-direccion" name="direccion-correo" autocomplete="street-address" placeholder="Ej.: 1234 W Camelback Rd, Phoenix, AZ">
+
+        <div class="consent">
+          <input type="checkbox" id="f-consentimiento" name="consentimiento" value="si" required>
+          <label for="f-consentimiento" style="margin:0; font-weight:400;">Acepto que me contacten por WhatsApp y correo para confirmarme el taller y enviarme materiales gratis. Sin spam y sin vender mis datos.</label>
+        </div>
+
+        <button type="submit" class="cta" id="btn-enviar">Apartar mi lugar y recibir mi regalo →</button>
+        <p class="privacy">Tus respuestas solo las ve nuestro equipo. No las compartimos con nadie.</p>
+      </form>
+
+      <!-- ============ ESTADO DE GRACIAS ============ -->
+      <div id="gracias" role="status">
+        <div class="big">🎉</div>
+        <h2>¡Listo! Tu lugar quedó apartado.</h2>
+        <p>Te confirmamos por <strong>WhatsApp</strong> y por correo. Tu taller: <strong>sábado 9 de enero de 2027</strong>. Y tu regalo va aquí mismo:</p>
+        <a class="download-btn" id="btn-descarga" href="descargas/mapa.html">⬇ Abrir mi regalo ahora</a>
+        <p class="hint" id="texto-iman">Tu Mapa de Horas Perdidas: llénalo antes del taller (10 minutos) y tráelo — con tu número en la mano, el taller te rinde el doble.</p>
+        <p style="margin-top:14px;">¿Conoces a otro dueño de negocio al que le duela el tiempo? Compártele esta página: el taller es mejor con la sala llena de dueños reales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="rv">
+    <h2>Preguntas de siempre</h2>
+    <details>
+      <summary>¿Necesito saber de tecnología?</summary>
+      <p>No. Si sabes mandar un WhatsApp, sabes todo lo que se necesita. Cada paso se muestra en pantalla grande, se hace contigo y no hay forma de "romper" nada.</p>
+    </details>
+    <details>
+      <summary>¿De verdad es gratis? ¿Dónde está el truco?</summary>
+      <p>Es gratis, completo, sin pago escondido. Al final te contamos, sin presión, cómo seguir aprendiendo si quieres — como un menú: tú decides si pides algo más o no. Sin suscripciones sorpresa: cancelar cualquier cosa nuestra es un solo mensaje.</p>
+    </details>
+    <details>
+      <summary>¿Qué tengo que llevar?</summary>
+      <p>Solo tu celular con batería y las ganas. Si ya descargaste tu Mapa de Horas Perdidas, tráelo llenado: es tu material de trabajo.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto dura y dónde es?</summary>
+      <p>Dura 2 horas. El primer taller es el sábado 9 de enero de 2027, en Phoenix y también por Zoom — al registrarte eliges cómo quieres entrar y te confirmamos los detalles por WhatsApp y correo, con recordatorios antes del día para que no se te pase.</p>
+    </details>
+    <details>
+      <summary>¿La IA va a reemplazar a mi equipo?</summary>
+      <p>No. La IA quita el papeleo, los mensajes repetidos y la persecución de pagos. Tu oficio, tu experiencia y tu trato con el cliente no los toca nadie.</p>
+    </details>
+    <details>
+      <summary>¿Y si no puedo ir a esta edición?</summary>
+      <p>Regístrate igual: te avisamos de la siguiente edición y te quedas con tu regalo. Sin compromiso.</p>
+    </details>
+  </section>
+
+  <!-- ================= CIERRE ================= -->
+  <section class="rv">
+    <div class="card" style="text-align:center;">
+      <h2>Tu negocio ya pierde las horas. La única pregunta es si las recuperas.</h2>
+      <p class="lead">Aparta tu lugar, llévate tu regalo y ven a verlo funcionando en tu propio celular.</p>
+      <a href="#registro" class="download-btn" style="max-width:420px; margin-left:auto; margin-right:auto;">Apartar mi lugar gratis →</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    Taller práctico en español para dueños de negocios locales · Phoenix, Arizona<br>
+    Tus datos se usan solo para contactarte sobre el taller y enviarte los materiales. Nunca se venden.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  // Preselección del imán según la liga: ?iman=prompts
+  if (params.get('iman') === 'prompts') {
+    document.getElementById('iman-prompts').checked = true;
+  }
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
+    }, {threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('on'); });
+  }
+  // Campo condicional: "¿qué hace tu asistente?" solo si respondió Sí
+  var campoQueHace = document.getElementById('campo-que-hace');
+  document.querySelectorAll('input[name="asistente"]').forEach(function(r){
+    r.addEventListener('change', function(){
+      campoQueHace.style.display = (document.getElementById('asistente-si').checked) ? 'block' : 'none';
+    });
+  });
+  // Estado de gracias (también al volver por _next con ?gracias=1)
+  var form = document.getElementById('form-registro');
+  function mostrarGracias(){
+    var iman = (form.querySelector('input[name="iman"]:checked') || {}).value || params.get('iman') || 'mapa';
+    var btn = document.getElementById('btn-descarga');
+    var txt = document.getElementById('texto-iman');
+    if (iman === 'prompts') {
+      btn.setAttribute('href', 'descargas/prompts.html');
+      btn.textContent = '⬇ Abrir mis 30 Prompts ahora';
+      txt.textContent = 'Tus 30 Prompts: guárdalos junto al teléfono y usa el primero hoy mismo. En el taller los convertimos en sistema que trabaja solo.';
+    }
+    form.style.display = 'none';
+    document.getElementById('gracias').style.display = 'block';
+    document.getElementById('gracias').scrollIntoView({behavior:'smooth'});
+  }
+  if (params.get('gracias') === '1') { mostrarGracias(); }
+  // Envío por AJAX a FormSubmit (el lead llega a aconllc@gmail.com)
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btnEnviar = document.getElementById('btn-enviar');
+    btnEnviar.disabled = true; btnEnviar.textContent = 'Enviando…';
+    var payload = {};
+    new FormData(form).forEach(function(v, k){
+      if (payload[k]) { payload[k] = payload[k] + ', ' + v; } else { payload[k] = v; }
+    });
+    payload['_replyto'] = payload['correo'] || '';
+    fetch('https://formsubmit.co/ajax/aconllc@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) { throw new Error('send failed'); }
+      mostrarGracias();
+    }).catch(function(){
+      btnEnviar.disabled = false; btnEnviar.textContent = 'Apartar mi lugar y recibir mi regalo →';
+      alert('Algo falló al enviar. Revisa tu conexión e inténtalo otra vez — tus respuestas siguen aquí.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos te regala acceso a Muse — Tu código: 2BFOLC</title>
+<meta name="description" content="Carlos Contreras te regala acceso a Muse, su asistente personal con IA. Canjea tu código 2BFOLC dentro de tus primeras 48 horas. Aquí van los pasos, en una sola página.">
+<meta property="og:title" content="🎁 Carlos te regala acceso a Muse">
+<meta property="og:description" content="Tu código de invitación: 2BFOLC. Canjéalo dentro de tus primeras 48 horas — aquí están los pasos, todo toma unos 2 minutos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aconllc.github.io/invitacion-muse/">
+<style>
+  :root{
+    --bg:#FAF6EF; --ink:#1C1A17; --ink-soft:#4A453E; --gold:#B08A2E; --gold-dark:#86661C; --gold-soft:#E9D9AE;
+    --card:#FFFFFF; --line:#E4DCCB; --alert-bg:#FBF0DC; --alert-line:#E3C878;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 40px}
+
+  /* ---------- HERO ---------- */
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold-dark);border:1px solid var(--gold-soft);border-radius:999px;padding:6px 14px;background:#FFFDF6;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:600;
+    font-size:clamp(2.1rem,8vw,3.1rem);line-height:1.08;letter-spacing:-.01em;margin:18px 0 12px;
+  }
+  h1 .big{display:block;font-size:1.28em;color:var(--gold)}
+  .lede{font-size:1.08rem;color:var(--ink-soft);max-width:34em}
+  .lede strong{color:var(--ink)}
+
+  /* ---------- CODE ---------- */
+  .code-card{
+    margin-top:26px;background:var(--ink);color:#FBF7EC;border-radius:var(--radius);
+    padding:26px 22px;text-align:center;box-shadow:0 18px 40px rgba(28,26,23,.18);
+  }
+  .code-label{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .code{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;
+    font-size:clamp(2.6rem,13vw,4rem);letter-spacing:.14em;margin:8px 0 16px;color:#FFFFFF;
+  }
+  .copy-btn{
+    appearance:none;border:0;cursor:pointer;width:100%;
+    background:var(--gold-dark);color:#fff;font-size:1.05rem;font-weight:700;
+    padding:15px 20px;border-radius:12px;transition:background .2s ease,transform .15s ease;
+  }
+  .copy-btn:active{transform:scale(.985)}
+  .copy-btn.copied{background:#2E7D4F}
+  .code-note{margin-top:12px;font-size:.9rem;color:#D8D2C4}
+
+  /* ---------- ALERT ---------- */
+  .alert{
+    margin-top:18px;background:var(--alert-bg);border:1px solid var(--alert-line);
+    border-radius:var(--radius);padding:18px 20px;font-size:.98rem;
+  }
+  .alert strong{color:#7A5A12}
+  .alert p + p{margin-top:8px}
+
+  /* ---------- STEPS ---------- */
+  .steps{margin-top:34px}
+  .steps h2,.video h2{
+    font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.5rem;margin-bottom:6px;
+  }
+  .steps .sub{color:var(--ink-soft);font-size:.98rem;margin-bottom:10px}
+  .step{
+    display:flex;gap:16px;padding:20px 4px;border-top:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .num{
+    font-family:Georgia,"Times New Roman",serif;font-size:1.9rem;line-height:1;color:var(--gold-dark);
+    min-width:2.2ch;font-weight:600;
+  }
+  .step h3{font-size:1.08rem;margin-bottom:4px}
+  .step p{color:var(--ink-soft);font-size:.98rem}
+  .path{
+    display:block;margin-top:8px;background:#F3EDDD;border-radius:10px;padding:9px 12px;
+    font-size:.92rem;color:var(--ink);
+  }
+  .path b{color:var(--gold-dark)}
+  .copy-btn.small{margin-top:12px;padding:12px 16px;font-size:.98rem}
+  .code-hint{margin-top:8px;font-size:.88rem;color:#D8D2C4}
+  .code{cursor:pointer}
+
+  /* ---------- VIDEO ---------- */
+  .video{margin-top:36px}
+  .video-slot{
+    margin-top:12px;border:1.5px dashed var(--gold-soft);border-radius:var(--radius);
+    background:#FFFDF6;padding:30px 22px;text-align:center;color:var(--ink-soft);
+  }
+  .video-slot .v-title{font-weight:700;color:var(--ink);font-size:1.05rem}
+  .video-slot .v-soon{
+    display:inline-block;margin-top:10px;font-size:.82rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--gold-dark);border:1px solid var(--gold-soft);
+    padding:5px 12px;border-radius:999px;background:#fff;
+  }
+  .video-slot p{margin-top:10px;font-size:.93rem}
+  /* Cuando el video esté listo, reemplazar el .video-slot por:
+     <video controls playsinline preload="metadata" style="width:100%;border-radius:18px" src="video-canje.mp4"></video> */
+
+  /* ---------- HELP / EN / FOOTER ---------- */
+  .help{
+    margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;font-size:.98rem;
+  }
+  .en-line{margin-top:22px;font-size:.92rem;color:var(--ink-soft)}
+  .en-line strong{color:var(--ink)}
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;font-size:.82rem;color:#6E675C}
+  footer p + p{margin-top:6px}
+
+  @media (prefers-reduced-motion: no-preference){
+    .code-card{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- HERO -->
+  <span class="eyebrow">🎁 Un regalo de Carlos Contreras</span>
+  <h1>Te regalo acceso a <span class="big">Muse</span></h1>
+  <p class="lede"><strong>Muse es mi asistente personal con inteligencia artificial</strong> — me ayuda con mi negocio, mis mensajes, mis cuentas y mis ideas, todo por chat y por voz. Hoy te lo regalo a ti.</p>
+
+  <!-- CODE -->
+  <section class="code-card" aria-label="Tu código de invitación">
+    <div class="code-label">Tu código de invitación</div>
+    <div class="code" id="invite-code" title="Toca para copiar">2BFOLC</div>
+    <button class="copy-btn" type="button" aria-live="polite">Copiar código</button>
+    <p class="code-note">Lo vas a pegar en el paso 2. Todo el proceso toma unos 2 minutos.</p>
+    <p class="code-hint">Ojo al dictarlo: es la letra <strong>O</strong>, no el número cero.</p>
+  </section>
+
+  <!-- ALERT -->
+  <section class="alert" aria-label="Importante">
+    <p>⏰ <strong>Canjéalo dentro de tus primeras 48 horas</strong> después de crear tu cuenta. Pasado ese tiempo, el código se vence.</p>
+    <p><strong>Ojo:</strong> abrir la invitación o esta página <strong>no activa nada</strong>. Hay que meter el código y confirmar — así se acreditan tus tokens de regalo.</p>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps" aria-label="Pasos para activar tu regalo">
+    <h2>Actívalo en 3 pasos</h2>
+    <p class="sub">Sigue el orden; todo junto toma unos 2 minutos.</p>
+
+    <div class="step">
+      <div class="num">01</div>
+      <div>
+        <h3>Abre la invitación y crea tu cuenta</h3>
+        <p>En <strong>este mismo chat</strong> (WhatsApp o iMessage), busca el mensaje de invitación que Carlos te mandó junto con esta página y tócalo para crear tu cuenta de Muse. Esta página es solo la guía: la invitación es ese mensaje. Empezar es gratis y no necesitas tarjeta.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">02</div>
+      <div>
+        <h3>Canjea tu código: 2BFOLC</h3>
+        <p>Ya con tu cuenta abierta, entra a canjear el código que copiaste arriba:</p>
+        <span class="path">📱 <b>En la app de Muse:</b> Settings (Ajustes) → <b>Redeem token</b></span>
+        <span class="path">💻 <b>En la computadora (muse.ai):</b> Settings → General → Usage → <b>Redeem invite code</b></span>
+        <button class="copy-btn small" type="button" aria-live="polite">Copiar código otra vez</button>
+        <p style="margin-top:8px">¿Se te borró lo copiado mientras creabas la cuenta? No pasa nada: cópialo de nuevo con este botón o regresa arriba — esta página se queda abierta en tu chat.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">03</div>
+      <div>
+        <h3>Confirma… y listo</h3>
+        <p>Pega el código, confirma, y tus tokens de regalo se acreditan en tu cuenta. Los tokens son el crédito con el que usas a Muse: con los de regalo lo pruebas sin pagar. Ya puedes pedirle lo que quieras: que te organice el día, te redacte un mensaje o te ayude con una idea.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video" aria-label="Video de ayuda">
+    <h2>¿Prefieres verlo?</h2>
+    <div class="video-slot" id="video-slot">
+      <div class="v-title">⏳ Video de 30 segundos: cómo canjear tu código</div>
+      <span class="v-soon">Disponible en breve</span>
+      <p>Todavía no está el video — pero no lo necesitas: los 3 pasos escritos de arriba son la vía completa.</p>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="help">
+    <p><strong>¿Te atoras en algún paso?</strong> Regresa al chat donde recibiste esta página y mándale a Carlos una captura de pantalla ahí mismo — te guía en el momento. Sin pena: le pasa a todos la primera vez.</p>
+    <p style="margin-top:8px"><strong>¿El código marca error o ya pasaron las 48 horas?</strong> Avísale a Carlos en ese mismo chat y él te dice el siguiente paso.</p>
+  </section>
+
+  <section class="en-line" lang="en">
+    <p><strong>In English:</strong> Carlos is gifting you access to Muse, his personal AI assistant. Redeem code <strong>2BFOLC</strong> within your first 48 hours — opening the invite alone doesn't activate anything; you must enter the code and confirm. <strong>1)</strong> Open the invite Carlos sent you in this chat and create your Muse account. <strong>2)</strong> Redeem the code — in the app: Settings → Redeem token; on muse.ai: Settings → General → Usage → Redeem invite code. <strong>3)</strong> Confirm — your gift tokens are credited to your account.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Página informativa preparada por Carlos Contreras · ACON LLC para acompañar su invitación personal a Muse.</p>
+    <p>Muse es un producto de Meta. El canje del código, la acreditación de tokens y sus montos dependen de los términos vigentes de la invitación y de la cuenta de cada persona; la disponibilidad del canje puede variar por cuenta. Esta página no forma parte de Muse ni de Meta.</p>
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var code = document.getElementById('invite-code').textContent.trim();
+    function copyCode(btn) {
+      function done() {
+        if (!btn) return;
+        var old = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', old);
+        btn.textContent = '✓ ¡Copiado! Ahora pégalo en el paso 2';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 5000);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(fallback);
+      } else { fallback(); }
+    }
+    var buttons = document.querySelectorAll('.copy-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      (function (b) { b.addEventListener('click', function () { copyCode(b); }); })(buttons[i]);
+    }
+    document.getElementById('invite-code').addEventListener('click', function () {
+      copyCode(document.querySelector('.copy-btn'));
+    });
+  })();
+</script>
+</body>
+</html>

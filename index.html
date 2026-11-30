@@ -14,6 +14,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IA para tu Negocio — Taller gratis para dueños de negocios | Phoenix</title>
 <meta name="description" content="Taller gratis de 2 horas, en español, sábado 9 de enero de 2027 en Phoenix y por Zoom. Sales con un plan de inteligencia artificial para TU negocio y tus primeras tareas ya funcionando. Sin tecnicismos.">
+<link rel="canonical" href="https://aconllc.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b4f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%23f2b33d' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_US">
+<meta property="og:site_name" content="ACON Advertising">
+<meta property="og:title" content="IA para tu Negocio — Taller gratis para dueños de negocios | Phoenix">
+<meta property="og:description" content="Taller gratis de 2 horas, en español, sábado 9 de enero de 2027 en Phoenix y por Zoom. Sales con un plan de IA para TU negocio y tus primeras tareas ya funcionando.">
+<meta property="og:url" content="https://aconllc.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IA para tu Negocio — Taller gratis | Phoenix">
+<meta name="twitter:description" content="Taller gratis de 2 horas, en español, sábado 9 de enero de 2027 en Phoenix y por Zoom. Sin tecnicismos.">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '675601006508187');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=675601006508187&ev=PageView&noscript=1"></noscript>
+<!-- Datos estructurados del evento -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Event","name":"IA para tu Negocio — Taller gratis para dueños de negocios","startDate":"2027-01-09","eventAttendanceMode":"https://schema.org/MixedEventAttendanceMode","location":[{"@type":"Place","name":"Phoenix, Arizona","address":{"@type":"PostalAddress","addressLocality":"Phoenix","addressRegion":"AZ","addressCountry":"US"}},{"@type":"VirtualLocation","url":"https://aconllc.github.io/"}],"description":"Taller gratis de 2 horas, en español, para dueños de negocios locales: plan de inteligencia artificial para tu negocio y primeras tareas funcionando.","organizer":{"@type":"Organization","name":"ACON Advertising","telephone":"+1-602-721-2929"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://aconllc.github.io/"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -109,6 +135,23 @@
   button.cta:active{transform:translateY(0);}
   button.cta[disabled]{opacity:.65; cursor:wait; transform:none;}
   .privacy{font-size:13.5px; color:var(--muted); margin-top:12px; text-align:center;}
+  /* VSL (slot de video — guion: vsl-guiones-2026-11-30.md en landing-uswater) */
+  .vsl-frame{position:relative; border-radius:20px; overflow:hidden; aspect-ratio:16/9; cursor:pointer;
+        background:linear-gradient(150deg,#04231a,var(--brand-dark) 55%,var(--brand) 135%);
+        border:1px solid rgba(8,63,48,.35); box-shadow:var(--shadow-lg);}
+  .vsl-poster{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:16px; padding:26px; text-align:center;}
+  .vsl-hook{color:#fff; font-family:"Sora",sans-serif; font-weight:700; font-size:clamp(17px,3.4vw,24px); line-height:1.3; max-width:520px;}
+  .vsl-hook em{font-style:normal; color:var(--accent);}
+  .vsl-play{width:74px; height:74px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(180deg,#ffc95e,var(--accent)); box-shadow:0 14px 30px -8px rgba(217,154,31,.6); transition:transform .2s;}
+  .vsl-frame:hover .vsl-play{transform:scale(1.07);}
+  .vsl-play svg{width:29px; height:29px; margin-left:4px;}
+  .vsl-dur{position:absolute; right:12px; bottom:12px; background:rgba(4,35,26,.82); color:#fff;
+        font-size:13px; font-weight:700; padding:4px 10px; border-radius:999px;}
+  .vsl-frame iframe,.vsl-frame video{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000;}
+  .vsl-cap{font-weight:600; color:var(--brand-dark); margin-bottom:10px;}
+  .vsl-cap b{color:var(--accent-dark);}
   /* FAQ */
   details{border-bottom:1px solid var(--line); padding:13px 2px;}
   summary{font-weight:600; cursor:pointer;}
@@ -122,12 +165,83 @@
         transition:transform .15s ease;}
   .download-btn:hover{transform:translateY(-2px);}
   footer{padding:30px 0 42px; color:var(--muted); font-size:14px; text-align:center;}
+  /* SITE HEADER (marca ACON Advertising) */
+  .site-header{position:sticky; top:0; z-index:50; background:rgba(246,244,238,.92); backdrop-filter:blur(8px);
+        border-bottom:1px solid var(--line);}
+  .site-header .bar{max-width:1060px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:18px;}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); flex:none;}
+  .brand .mark{width:36px; height:36px; border-radius:10px; background:var(--brand); color:var(--accent);
+        font-family:"Sora",sans-serif; font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center;
+        box-shadow:0 6px 14px -6px rgba(8,63,48,.5);}
+  .brand .word{font-family:"Sora",sans-serif; font-weight:800; font-size:17px; line-height:1.05; letter-spacing:-.01em;}
+  .brand .word small{display:block; font-family:"Inter",sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.14em;
+        text-transform:uppercase; color:var(--brand);}
+  .site-nav{margin-left:auto; display:flex; align-items:center; gap:20px; font-size:15px; font-weight:600;}
+  .site-nav a{color:var(--ink); text-decoration:none;}
+  .site-nav a:hover{color:var(--brand);}
+  .site-nav .call{background:var(--brand); color:#fff; padding:9px 15px; border-radius:999px; box-shadow:0 8px 16px -8px rgba(14,107,79,.6);}
+  .site-nav .call:hover{background:var(--brand-mid); color:#fff;}
+  @media(max-width:640px){ .site-nav a:not(.call){display:none;} }
+  .wrap-wide{max-width:1060px; margin:0 auto; padding:0 20px;}
+  /* PROOF BAND */
+  .proof{background:var(--brand-dark); color:#eaf5f0;}
+  .proof .wrap-wide{display:flex; flex-wrap:wrap; gap:10px 34px; align-items:center; justify-content:center; padding-top:16px; padding-bottom:16px; text-align:center;}
+  .proof .big{font-family:"Sora",sans-serif; font-weight:800; font-size:19px; color:#fff;}
+  .proof .big b{color:var(--accent);}
+  .proof .sub{font-size:14.5px; opacity:.85;}
+  /* EMPLEADO DIGITAL */
+  .ed{background:linear-gradient(160deg,#062e23,var(--brand-dark) 55%,var(--brand) 130%); color:#fff; border-radius:22px;
+        padding:30px 26px; margin:14px 0 20px; box-shadow:var(--shadow-lg); position:relative; overflow:hidden;}
+  .ed::before{content:""; position:absolute; inset:-30%;
+        background:radial-gradient(circle at 85% 10%, rgba(242,179,61,.25), transparent 45%);}
+  .ed>*{position:relative;}
+  .ed .tag{display:inline-block; background:var(--accent); color:#231a05; font-weight:700; font-size:12.5px;
+        letter-spacing:.5px; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:12px;}
+  .ed h2{color:#fff; margin-bottom:10px;}
+  .ed p{opacity:.95; margin-bottom:10px;}
+  .ed ul.checks li{border-bottom-color:rgba(255,255,255,.18);}
+  .ed ul.checks li::before{background:var(--accent); color:#231a05;}
+  .ed .price{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; margin:18px 0 6px;}
+  .ed .price .amount{font-family:"Sora",sans-serif; font-size:44px; font-weight:800; line-height:1;}
+  .ed .price .per{font-size:17px; opacity:.9;}
+  .ed .price .terms{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); padding:5px 12px;
+        border-radius:999px; font-weight:700; font-size:14px;}
+  .ed .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;}
+  .ed a.btn-gold{background:linear-gradient(180deg,#ffc95e,var(--accent)); color:#231a05; font-weight:800; text-decoration:none;
+        padding:15px 22px; border-radius:13px; font-family:"Sora",sans-serif; font-size:17px;
+        box-shadow:0 14px 28px -10px rgba(217,154,31,.55); transition:transform .15s ease;}
+  .ed a.btn-gold:hover{transform:translateY(-2px);}
+  .ed a.btn-ghost{border:1.5px solid rgba(255,255,255,.55); color:#fff; font-weight:700; text-decoration:none;
+        padding:14px 20px; border-radius:13px; font-size:16px;}
+  .ed a.btn-ghost:hover{background:rgba(255,255,255,.1);}
+  /* INTERÉS (banner sobre el formulario cuando llegan desde Empleado Digital) */
+  #interes-banner{display:none; background:#fdf3d7; border:1.5px solid var(--accent); color:#5c4303;
+        border-radius:12px; padding:12px 16px; font-weight:600; margin-bottom:14px; font-size:15.5px;}
+  /* TESTIMONIOS (estado vacío honesto) */
+  .testi-empty{border:1.5px dashed #c9c2b2; border-radius:var(--radius); padding:24px; text-align:center;
+        color:var(--muted); background:#fffdf7;}
 </style>
 </head>
 <body>
 
+<!-- ================= HEADER DE MARCA ================= -->
+<div class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="ACON Advertising — inicio">
+      <span class="mark">A</span>
+      <span class="word">ACON<small>Advertising · Phoenix, AZ</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="#registro">Taller gratis</a>
+      <a href="#empleado-digital">Empleado Digital</a>
+      <a href="#testimonios">Testimonios</a>
+      <a class="call" href="tel:+16027212929">📞 (602) 721-2929</a>
+    </nav>
+  </div>
+</div>
+
 <!-- ================= HERO ================= -->
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <span class="tag">Taller gratis · En español · Phoenix + Zoom</span>
     <h1>Sal del taller con un plan de <span class="hl">inteligencia artificial</span> para TU negocio</h1>
@@ -137,7 +251,28 @@
   </div>
 </header>
 
+<!-- ================= BANDA DE PRUEBA (evidencia real, lotes 1+2) ================= -->
+<div class="proof">
+  <div class="wrap-wide">
+    <span class="big">Probamos <b>52 negocios</b> de Phoenix fuera de horario…</span>
+    <span class="sub">52 de 52 sin una persona contestando a tiempo: máquina, buzón o nadie. Cada llamada así es un cliente que se va con la competencia.</span>
+  </div>
+</div>
+
 <div class="wrap">
+
+  <!-- ================= VSL ================= -->
+  <!-- El video final se conecta en VSL_AGENCIA_URL (script al final). Póster = hook del guion de agencia. -->
+  <section class="rv" style="padding-top:30px;">
+    <p class="vsl-cap">▶ Míralo antes de registrarte — <b>1:15</b></p>
+    <div class="vsl-frame" id="vsl-agencia" role="button" tabindex="0" aria-label="Reproducir el video del taller IA para tu Negocio">
+      <div class="vsl-poster">
+        <span class="vsl-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#231a05" d="M8 5v14l11-7z"/></svg></span>
+        <p class="vsl-hook">&ldquo;Llamamos a 52 negocios de Phoenix fuera de horario. <em>Ninguno contestó una persona a tiempo.</em>&rdquo;</p>
+      </div>
+      <span class="vsl-dur">1:15</span>
+    </div>
+  </section>
 
   <!-- ================= QUÉ TE LLEVAS ================= -->
   <section class="rv">
@@ -176,9 +311,37 @@
     </div>
   </section>
 
+  <!-- ================= EMPLEADO DIGITAL (oferta de la agencia) ================= -->
+  <section class="rv" id="empleado-digital">
+    <div class="ed">
+      <span class="tag">La oferta de ACON Advertising</span>
+      <h2>Empleado Digital: tu negocio deja de perder llamadas — hoy, no en enero</h2>
+      <p>El taller te enseña el sistema. El <strong>Empleado Digital</strong> lo deja funcionando por ti: una recepcionista digital que trabaja 24/7, entrenada con los datos de TU negocio.</p>
+      <ul class="checks">
+        <li><strong>Contesta cada llamada, día y noche:</strong> ninguna llamada se va al buzón ni a la competencia — responde preguntas, toma los datos y agenda la cita.</li>
+        <li><strong>Tu página web profesional, de regalo:</strong> al activar, te construimos la web de tu negocio sin costo extra.</li>
+        <li><strong>Seguimiento que no se rinde:</strong> el sistema le da seguimiento a cada prospecto y cotización con una secuencia de toques, hasta que responde.</li>
+        <li><strong>Chat con IA en tu web:</strong> un asistente que contesta preguntas y educa a tus visitantes en esta misma página — pruébalo abajo a la derecha.</li>
+      </ul>
+      <div class="price">
+        <span class="amount">$500</span>
+        <span class="per">/mes</span>
+        <span class="terms">Sin contrato</span>
+        <span class="terms">Garantía de 30 días</span>
+        <span class="terms">Web de regalo incluida</span>
+      </div>
+      <p style="font-size:15px;">Precio publicado, sin letra chica: mes a mes, y cancelar es un solo mensaje. Compáralo: las agencias de recepcionistas IA cobran $799/mes más setup — y ninguna te regala la web.</p>
+      <div class="cta-row">
+        <a class="btn-gold" href="#registro" id="cta-empleado-digital">Quiero mi Empleado Digital →</a>
+        <a class="btn-ghost" href="tel:+16027212929">📞 (602) 721-2929</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FORMULARIO ================= -->
   <section id="registro">
     <div class="form-card">
+      <div id="interes-banner">💼 Llegaste por el <strong>Empleado Digital</strong> ($500/mes, sin contrato). Déjanos tus datos aquí y hoy mismo te contactamos para activarlo — no necesitas esperar al taller.</div>
       <h2>Aparta tu lugar gratis</h2>
       <p class="lead">Llena esto (2 minutos). Al enviarlo, recibes tu regalo al instante y te confirmamos tu lugar por WhatsApp. El taller es el <strong>sábado 9 de enero de 2027</strong>, en Phoenix y por Zoom — los grupos son chicos porque el taller es práctico.</p>
 
@@ -316,6 +479,15 @@
     </details>
   </section>
 
+  <!-- ================= TESTIMONIOS (solo reales — estado vacío honesto) ================= -->
+  <section class="rv" id="testimonios">
+    <h2>Lo que dicen los dueños</h2>
+    <div class="testi-empty">
+      <p style="font-size:17px; margin-bottom:6px;">Estamos reuniendo los primeros testimonios reales de clientes de Phoenix.</p>
+      <p>Aquí no publicamos frases inventadas ni fotos de banco de imágenes: cada testimonio llevará nombre, negocio y giro de una persona real. Mientras tanto, nuestra prueba pública es la de arriba: <strong>52 negocios probados, 52 sin una persona contestando a tiempo</strong>.</p>
+    </div>
+  </section>
+
   <!-- ================= CIERRE ================= -->
   <section class="rv">
     <div class="card" style="text-align:center;">
@@ -329,7 +501,8 @@
 
 <footer>
   <div class="wrap">
-    Taller práctico en español para dueños de negocios locales · Phoenix, Arizona<br>
+    <strong>ACON Advertising</strong> · Taller práctico en español para dueños de negocios locales · Phoenix, Arizona<br>
+    📞 (602) 721-2929 · PO Box 1693, Litchfield Park, AZ 85340<br>
     Tus datos se usan solo para contactarte sobre el taller y enviarte los materiales. Nunca se venden.
   </div>
 </footer>
@@ -396,6 +569,62 @@
       alert('Algo falló al enviar. Revisa tu conexión e inténtalo otra vez — tus respuestas siguen aquí.');
     });
   });
+})();
+</script>
+<script>
+/* ===== INTERÉS EMPLEADO DIGITAL: el CTA de la sección marca el formulario
+   y el payload que llega al endpoint de captura ===== */
+(function(){
+  var cta = document.getElementById('cta-empleado-digital');
+  var banner = document.getElementById('interes-banner');
+  var form = document.getElementById('form-registro');
+  function marcar(){
+    if (banner) banner.style.display = 'block';
+    if (form && !form.querySelector('input[name="interes"]')) {
+      var h = document.createElement('input');
+      h.type = 'hidden'; h.name = 'interes'; h.value = 'empleado-digital';
+      form.appendChild(h);
+    }
+  }
+  if (cta) cta.addEventListener('click', marcar);
+  if (new URLSearchParams(window.location.search).get('interes') === 'empleado-digital') marcar();
+})();
+</script>
+<script>
+/* ===== AGENTE DE CHAT IA — ACON Advertising (Chatwoot, inbox «ACON Advertising — Sitio Web»)
+   Contesta preguntas y educa al visitante; su base de conocimiento:
+   02-agua/chatbot-kb-agencia.md. Base URL = túnel público del VPS (interino;
+   permanente al migrar a Cloudflare: subdominio propio). ===== */
+window.chatwootSettings = { position: "right", type: "standard", launcherTitle: "Pregúntale a nuestro asistente" };
+(function(d,t){
+  var BASE_URL = "https://shoes-routines-guards-correspondence.trycloudflare.com";
+  var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+  g.src = BASE_URL + "/packs/js/sdk.js"; g.defer = true; g.async = true;
+  s.parentNode.insertBefore(g,s);
+  g.onload = function(){ window.chatwootSDK.run({ websiteToken: "cXvT94ZLWksCC3v4AZPWGoLZ", baseUrl: BASE_URL }); };
+})(document,"script");
+</script>
+<script>
+/* ===== VSL AGENCIA — pegar la URL del video final (YouTube, Vimeo o .mp4) y republicar.
+   Vacío = póster activo (clic → baja al registro). Guion: vsl-guiones-2026-11-30.md ===== */
+var VSL_AGENCIA_URL = "";
+(function(){
+  var frame = document.getElementById("vsl-agencia");
+  if (!frame) return;
+  function load(){
+    if (!VSL_AGENCIA_URL) { document.getElementById("registro").scrollIntoView({ behavior: "smooth" }); return; }
+    var url = VSL_AGENCIA_URL, html = "";
+    var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    var vm = url.match(/vimeo\.com\/(\d+)/);
+    if (yt) html = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1&rel=0" title="Video del taller IA para tu Negocio" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    else if (vm) html = '<iframe src="https://player.vimeo.com/video/' + vm[1] + '?autoplay=1" title="Video del taller IA para tu Negocio" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    else html = '<video src="' + url + '" controls autoplay playsinline></video>';
+    frame.innerHTML = html;
+    frame.style.cursor = "default";
+    frame.removeEventListener("click", load);
+  }
+  frame.addEventListener("click", load);
+  frame.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); load(); } });
 })();
 </script>
 </body>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════════
+  PLANTILLA ACON — LANDING DE CITA POR COMPAÑÍA COMPRADORA DE LEADS
+  Piloto: plomería / water heaters · v1 · 2026-12-04
+  ═══════════════════════════════════════════════════════════════════════════
+  CÓMO SE CLONA PARA OTRA COMPAÑÍA (3 pasos, nada más):
+    1. Copia esta carpeta a citas/<slug-de-la-compania>/.
+    2. Edita SOLO los dos bloques de CONFIGURACIÓN de este archivo:
+       (a) el bloque CSS :root marcado «CONFIGURACIÓN DE MARCA» (colores), y
+       (b) el objeto JS  const EMPRESA = {…}  al inicio del script final
+           (nombre, teléfono, zona, horario, slug, licencia). Todo el texto
+           de marca de la página se llena desde ese objeto; no hay que
+           tocar el HTML.
+    3. Verifica que los textos de servicios y garantías sean REALES de esa
+       compañía antes de publicar. Esta plantilla NO afirma reseñas,
+       calificaciones, años de garantía ni precios de ninguna compañía:
+       lo que no venga verificado de la compañía, no va en la página.
+       Las AFIRMACIONES de la página (garantía, precio antes de empezar,
+       mismo día, permisos) viven en EMPRESA.claims, TODAS apagadas por
+       defecto: se enciende una solo con la verificación escrita de la
+       compañía, y apagada la promesa ni siquiera aparece. El campo
+       EMPRESA.licencia (ROC de Arizona verificado) es OBLIGATORIO para
+       publicar un clon, y EMPRESA.demo pasa a false solo con la compañía
+       real cargada.
+
+  PUERTA DE PUBLICACIÓN (regla de Carlos, 2026-12-04 — aplica a la
+  plantilla y a TODO clon): ninguna página de compañía se hace pública
+  hasta que TODO funcione. Cada clon nace con <meta name="robots"
+  content="noindex, nofollow">, sin enlazarse desde el sitio y sin
+  anunciarse. Para retirar el noindex y reportarla como pública deben
+  cumplirse las tres, con evidencia: (1) la BANDADA recorre la página
+  completa con barrido funcional botón por botón y control por control
+  (cada enlace, el selector ES|EN, cada campo, el botón de envío) con
+  veredicto BUENO/MALO/INDECISO asentado; (2) el RED TEAM pasa
+  (PASA o PASA CONDICIONADO con los defectos corregidos); (3) la PRUEBA
+  FUNCIONAL real cuadra: envío de prueba verificado en el servidor de
+  leads con el tipo de la página y la página respondiendo en vivo en
+  móvil y escritorio. Sin las tres, no se publica — se reporta como
+  «construida, en puerta», nunca como entregada.
+  ALCANCE (extensión de Carlos, misma llamada 2026-12-04): esta misma
+  puerta cubre TODAS las formas y lead magnets que produzca el sistema,
+  no solo páginas — cada campo, cada botón y cada descarga/entrega del
+  lead magnet se prueba de verdad (envío real verificado en el servidor)
+  antes de salir, con bandada y Red Team encima. Nada público hasta que
+  todo funcione.
+
+  ESTADO DE ESTE PILOTO: compañía de EJEMPLO marcada DEMO (nombre ficticio,
+  teléfono 555 — rango reservado para ficción, no marca a nadie). No usar
+  con datos de clientes hasta clonar con la compañía real y su verificación.
+
+  FLUJO: el cliente referido agenda aquí → el POST va al lead-capture de
+  ACON con tipo "cita-plomero" y el slug de la compañía → ACON filtra la
+  información y entrega la cita confirmada a la compañía. La compañía NO
+  recibe el formulario crudo: recibe la cita ya filtrada.
+  ═══════════════════════════════════════════════════════════════════════════
+-->
+<html lang="es" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- PUERTA DE PUBLICACIÓN (regla de Carlos, 2026-12-04): esta página nace
+     con noindex, sin enlazarse desde el sitio y sin anunciarse. El noindex
+     se retira SOLO cuando la bandada (barrido funcional botón por botón) y
+     el Red Team pasan Y la prueba funcional real cuadra (envío de prueba
+     verificado en el servidor de leads). Aplica a ESTA plantilla y a TODOS
+     sus clones. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Agenda tu cita de plomería | Plomería Ejemplo &amp; Water Heaters (Demo)</title>
+<meta name="description" id="metaDesc" content="Plantilla de demostración con una compañía ficticia. Reparación e instalación de water heaters y plomería en Phoenix. Agenda tu cita en un minuto y te confirmamos tu ventana de horario.">
+<!-- Sin canonical mientras la página esté en puerta (noindex); el clon lo agrega al publicarse con su URL real. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4d8c'/%3E%3Cpath d='M32 12c6 8.5 10 13.6 10 19a10 10 0 1 1-20 0c0-5.4 4-10.5 10-19z' fill='%23f2a33d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  /* ════════════════════════════════════════════════════════════════════
+     CONFIGURACIÓN DE MARCA — bloque (a) de 2. Al clonar, edita SOLO
+     estos colores con la paleta real de la compañía.
+     ════════════════════════════════════════════════════════════════════ */
+  :root{
+    --brand:#0a4d8c;        /* color principal de la compañía */
+    --deep:#06283f;         /* azul profundo: titulares y footer */
+    --deep2:#041c2e;        /* fondo más oscuro del footer */
+    --accent:#e07b39;       /* cobre: UN acento con trabajo (CTA y gota) */
+    --accent-soft:#f2a33d;
+    --ink:#16222b; --soft:#48606e; --bg:#f6f8f9; --card:#ffffff;
+    --line:#d9e2e7; --field:#eef3f5; --err:#b3261e;
+    --r:16px; --r-lg:24px;
+    --shadow-card:0 30px 60px -24px rgba(6,40,63,.45), 0 12px 24px -12px rgba(6,40,63,.3);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,sans-serif; background:radial-gradient(120% 55% at 50% -10%, #ffffff 0%, var(--bg) 58%), var(--bg); color:var(--ink); line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:620px; margin:0 auto; padding:26px 18px 44px;}
+  h1,h2{font-family:'Sora',sans-serif; letter-spacing:-0.02em; color:var(--deep);}
+  .accent-i{font-family:'Fraunces',serif; font-style:italic; font-weight:600; color:var(--brand); letter-spacing:0;}
+
+  /* ---------- Header ---------- */
+  .page-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 2px 14px;}
+  .brandmark{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--deep); min-width:0;}
+  .brandmark .bmono{flex:0 0 auto; width:38px; height:38px; border-radius:11px; background:linear-gradient(150deg, var(--brand), var(--deep)); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 16px -8px rgba(6,40,63,.5);}
+  .brandmark .bmono svg{width:20px; height:20px; display:block;}
+  .brandmark .bname{font-family:'Sora',sans-serif; font-weight:800; font-size:16.5px; letter-spacing:.04em; line-height:1.15;}
+  .brandmark .bname small{display:block; font-family:'Inter',sans-serif; font-weight:600; font-size:10.5px; letter-spacing:.18em; color:var(--soft); text-transform:uppercase;}
+  .head-right{display:flex; align-items:center; gap:10px; flex:0 0 auto;}
+  .lang-switch{display:inline-flex; align-items:center; border:1px solid rgba(6,40,63,.25); border-radius:999px; background:rgba(255,255,255,.65); padding:3px; gap:2px;}
+  .lang-switch button{border:0; background:transparent; font-family:'Inter',sans-serif; font-weight:700; font-size:13px; letter-spacing:.06em; color:var(--soft); padding:6px 11px; border-radius:999px; cursor:pointer; line-height:1; transition:background .18s ease, color .18s ease;}
+  .lang-switch button.active{background:linear-gradient(180deg, var(--accent-soft), var(--accent)); color:#fff; box-shadow:0 4px 10px -4px rgba(224,123,57,.7);}
+  .lang-switch button:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--brand); outline-offset:2px;}
+  .btn-call{display:inline-flex; align-items:center; gap:7px; text-decoration:none; font-weight:700; font-size:14.5px; color:var(--deep); border:1px solid rgba(6,40,63,.25); background:rgba(255,255,255,.65); padding:8px 13px; border-radius:999px;}
+  .btn-call svg{width:16px; height:16px; stroke:var(--brand);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:14px 2px 6px;}
+  .hero .kicker{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brand); margin-bottom:14px;}
+  .hero .kicker::before{content:""; width:26px; height:2px; background:var(--accent); border-radius:2px;}
+  .hero h1{font-size:clamp(36px, 9.2vw, 54px); line-height:1.04; font-weight:800;}
+  .hero p.lead{margin-top:16px; font-size:18px; color:var(--soft); max-width:52ch;}
+  .hero-cta{margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;}
+  .btn-main{display:inline-flex; align-items:center; justify-content:center; gap:9px; background:linear-gradient(180deg, var(--accent-soft), var(--accent)); color:#fff; font-family:'Sora',sans-serif; font-weight:700; font-size:17px; text-decoration:none; border:0; border-radius:14px; padding:16px 26px; cursor:pointer; box-shadow:0 16px 30px -12px rgba(224,123,57,.65); transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-main:hover{transform:translateY(-1px);}
+  .btn-main:active{transform:scale(.98);}
+  .hero-note{font-size:14px; color:var(--soft);}
+  .trust-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:28px;}
+  .trust{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px 12px; display:flex; gap:9px; align-items:flex-start;}
+  .trust svg{flex:0 0 auto; width:19px; height:19px; stroke:var(--brand); margin-top:2px;}
+  .trust b{display:block; font-size:13.5px; line-height:1.3; color:var(--deep);}
+  .trust span{font-size:12.5px; line-height:1.35; color:var(--soft); display:block; margin-top:2px;}
+  @media (max-width:560px){ .trust-row{grid-template-columns:1fr;} .trust{padding:11px 12px;} }
+
+  /* ---------- Secciones ---------- */
+  section.blk{margin-top:44px;}
+  .blk h2{font-size:clamp(25px, 6vw, 32px); line-height:1.12; font-weight:800;}
+  .blk .sub{margin-top:9px; color:var(--soft); font-size:16px; max-width:56ch;}
+  .svc-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;}
+  @media (max-width:560px){ .svc-grid{grid-template-columns:1fr;} }
+  .svc{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px;}
+  .svc .ic{width:40px; height:40px; border-radius:12px; background:var(--field); display:flex; align-items:center; justify-content:center; margin-bottom:11px;}
+  .svc .ic svg{width:21px; height:21px; stroke:var(--brand);}
+  .svc h3{font-family:'Sora',sans-serif; font-size:16.5px; color:var(--deep); line-height:1.25;}
+  .svc p{font-size:14.5px; color:var(--soft); margin-top:5px; line-height:1.5;}
+  .steps{display:grid; gap:0; margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden;}
+  .step{display:flex; gap:15px; padding:18px; align-items:flex-start;}
+  .step + .step{border-top:1px solid var(--line);}
+  .step .n{flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--deep); color:#fff; font-family:'Sora',sans-serif; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center;}
+  .step h3{font-family:'Sora',sans-serif; font-size:16px; color:var(--deep);}
+  .step p{font-size:14.5px; color:var(--soft); margin-top:2px;}
+
+  /* ---------- Formulario ---------- */
+  .form-card{margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow-card); padding:24px 20px 22px;}
+  .form-card h2{font-size:clamp(24px, 6vw, 30px);}
+  .form-card .sub{margin-top:8px; color:var(--soft); font-size:15.5px;}
+  form{margin-top:18px;}
+  .f-row{margin-bottom:15px;}
+  .f-2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:560px){ .f-2{grid-template-columns:1fr;} }
+  label.flabel{display:block; font-weight:600; font-size:14px; color:var(--deep); margin-bottom:6px;}
+  label.flabel .opt{font-weight:500; color:var(--soft); font-size:12.5px;}
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea{width:100%; font-family:'Inter',sans-serif; font-size:16px; color:var(--ink); background:var(--field); border:1.5px solid transparent; border-radius:12px; padding:13px 14px; appearance:none;}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230a4d8c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:38px;}
+  textarea{resize:vertical; min-height:74px;}
+  input:focus, select:focus, textarea:focus{border-color:var(--brand); background:#fff; outline:none;}
+  .field-err{display:none; margin-top:6px; font-size:13px; font-weight:600; color:var(--err);}
+  .has-err input, .has-err select{border-color:var(--err); background:#fdf1f0;}
+  .has-err .field-err{display:block;}
+  .consent{display:flex; gap:11px; align-items:flex-start; background:var(--field); border-radius:12px; padding:14px; margin:4px 0 16px;}
+  .consent input{flex:0 0 auto; width:21px; height:21px; margin-top:2px; accent-color:var(--brand); cursor:pointer;}
+  .consent label{font-size:13.5px; line-height:1.5; color:var(--soft); cursor:pointer;}
+  .consent a{color:var(--brand); font-weight:600;}
+  .consent.has-err{background:#fdf1f0; box-shadow:inset 0 0 0 1.5px var(--err);}
+  .btn-submit{width:100%;}
+  .btn-submit[disabled]{opacity:.65; cursor:wait; transform:none;}
+  .form-err{display:none; margin-top:14px; background:#fdf1f0; border:1px solid #f0c6c2; color:var(--err); font-size:14.5px; font-weight:600; border-radius:12px; padding:12px 14px;}
+  .ok-panel{display:none; text-align:center; padding:14px 4px 6px;}
+  .ok-panel .ok-ic{width:58px; height:58px; margin:0 auto 14px; border-radius:50%; background:#e7f4ec; display:flex; align-items:center; justify-content:center;}
+  .ok-panel .ok-ic svg{width:29px; height:29px; stroke:#1d7a43;}
+  .ok-panel h3{font-family:'Sora',sans-serif; font-size:21px; color:var(--deep);}
+  .ok-panel p{color:var(--soft); font-size:15.5px; margin-top:7px;}
+  .fineprint{margin-top:14px; font-size:12.5px; color:var(--soft); text-align:center;}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:48px; background:linear-gradient(170deg, var(--deep), var(--deep2)); color:#cfe0ea; border-radius:var(--r-lg); padding:26px 22px;}
+  footer .fname{font-family:'Sora',sans-serif; font-weight:800; font-size:19px; color:#fff; letter-spacing:.03em;}
+  footer p{font-size:14px; margin-top:6px;}
+  footer a{color:#fff; font-weight:700;}
+  footer .legal{margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.16); font-size:12.5px; color:#9db8c6;}
+  footer .legal a{color:#cfe0ea; font-weight:600;}
+  .demo-tag{display:inline-block; margin-top:12px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; border:1px solid rgba(255,255,255,.35); color:#cfe0ea; border-radius:999px; padding:4px 10px;}
+
+  .demo-badge{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--deep); border:1.5px dashed var(--accent); background:#fdf3e7; border-radius:999px; padding:5px 12px; margin-bottom:14px;}
+  .horario-line{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:14.5px; font-weight:600; color:var(--deep);}
+  .horario-line svg{width:17px; height:17px; stroke:var(--brand); flex:0 0 auto;}
+  .mini-note{margin-top:6px; font-size:12.5px; color:var(--soft); line-height:1.45;}
+  .call-short{display:none;}
+  .sticky-bar{display:none;}
+  @media (max-width:720px){
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+    .sticky-bar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid var(--line); box-shadow:0 -8px 24px -12px rgba(6,40,63,.35);}
+    .sticky-bar .sb-main{flex:1; display:inline-flex; align-items:center; justify-content:center; background:linear-gradient(180deg, var(--accent-soft), var(--accent)); color:#fff; font-family:'Sora',sans-serif; font-weight:700; font-size:16px; text-decoration:none; border-radius:12px; padding:13px 10px;}
+    .sticky-bar .sb-call{display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--brand); color:var(--deep); font-weight:700; font-size:15px; text-decoration:none; border-radius:12px; padding:13px 16px;}
+    .sticky-bar .sb-call svg{width:17px; height:17px; stroke:var(--brand);}
+  }
+  @media (max-width:560px){
+    .btn-call .call-num{display:none;}
+    .btn-call .call-short{display:inline;}
+    .btn-call{padding:8px 12px;}
+  }
+
+  @keyframes rise{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;}}
+  .rise{animation:rise .6s ease both;}
+  @media (prefers-reduced-motion: reduce){ .rise{animation:none;} html{scroll-behavior:auto;} .btn-main{transition:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <a class="brandmark" href="./" aria-label="Inicio">
+      <span class="bmono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2a33d" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3.2 4.5 5.4 7.3 5.4 10.2A5.4 5.4 0 1 1 6.6 13.2C6.6 10.3 8.8 7.5 12 3z"/></svg></span>
+      <span class="bname"><span data-empresa="nombreCorto">PLOMERÍA EJEMPLO</span><small data-i18n="brandSub">Water heaters · Plomería</small></span>
+    </a>
+    <div class="head-right">
+      <a class="btn-call" data-empresa-tel href="tel:+16025550147"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span class="call-num" data-empresa="telefono">(602) 555-0147</span><span class="call-short" data-i18n="callShort">Llamar</span></a>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-es" class="active">ES</button>
+        <button type="button" id="lang-en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero rise">
+    <span class="demo-badge" data-demo-only data-i18n="demoTag">Plantilla demo — ACON</span><br>
+    <span class="kicker" data-i18n="kicker">Cita de servicio · Phoenix</span>
+    <h1><span data-i18n="h1a">¿Sin agua caliente?</span><br><span data-i18n="h1b">¿Una fuga que </span><span class="accent-i" data-i18n="h1c">no espera?</span></h1>
+    <p class="lead" data-i18n="heroLead">Agenda tu cita en un minuto: dinos qué pasa y en qué ventana puedes recibirnos. Te confirmamos por teléfono o mensaje antes de salir — sin formularios eternos ni vueltas.</p>
+    <div class="hero-cta">
+      <a class="btn-main" href="#cita" data-i18n="ctaMain">Agendar mi cita</a>
+      <span class="hero-note" data-i18n="heroNote">Agendar es gratis y sin compromiso. Solo te contactamos por tu cita.</span>
+    </div>
+    <div class="trust-row">
+      <div class="trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><b data-i18n="t1b">Tu ventana, confirmada</b><span data-i18n="t1s">Te confirmamos la ventana exacta antes de la visita.</span></div>
+      </div>
+      <div class="trust" data-claim="garantia" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3 8 3v7z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><b data-i18n="t2b">Trabajo con garantía</b><span data-i18n="t2s">Mano de obra garantizada por escrito en cada servicio.</span></div>
+      </div>
+      <div class="trust" data-claim="precioAntes" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+        <div><b data-i18n="t3b">Precio antes de empezar</b><span data-i18n="t3s">Sabes cuánto cuesta antes de que toquemos una llave.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 data-i18n="svcTitle">Qué resolvemos en la visita</h2>
+    <p class="sub" data-i18n="svcSub" id="svcsub-text">Elige el servicio en el formulario y cuéntanos qué está pasando.</p>
+    <div class="svc-grid">
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4.5 5.4 7.3 5.4 10.2A5.4 5.4 0 1 1 6.6 13.2C6.6 10.3 8.8 7.5 12 3z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2 3"/></svg></div>
+        <h3 data-i18n="s1t">Water heater que no calienta</h3>
+        <p data-i18n="s1p">Agua tibia, ruidos, óxido o goteo en el tanque: diagnóstico y reparación de calentadores de tanque y tankless.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M10 3v5l-2 3v10h8V11l-2-3V3"/><path d="M8 16h8"/></svg></div>
+        <h3 data-i18n="s2t">Instalación de water heater nuevo</h3>
+        <p data-i18n="s2p" id="s2p-text">Retiramos el viejo e instalamos el nuevo con la instalación completa, listo para usar.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2-1 4-1 6 0s4 1 6 0 3-.8 4 0"/><path d="M12 4v6M9 7l3 3 3-3"/></svg></div>
+        <h3 data-i18n="s3t">Fugas y tubería</h3>
+        <p data-i18n="s3p">Fugas visibles o escondidas, llaves que gotean, presión irregular y tubería dañada por el agua dura de Phoenix.</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+        <h3 data-i18n="s4t">Drenajes y servicio general</h3>
+        <p data-i18n="s4p">Destapes, inodoros, regaderas y revisión general de plomería de la casa.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2 data-i18n="howTitle">Así de simple es tu cita</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3 data-i18n="p1t">Pides tu cita aquí</h3><p data-i18n="p1p">Un minuto: tus datos, el servicio y la ventana que te queda bien.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3 data-i18n="p2t">Te confirmamos</h3><p data-i18n="p2p">Te contactamos para confirmar la ventana exacta y qué debe estar listo en casa.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3 data-i18n="p3t">Llegamos y resolvemos</h3><p data-i18n="p3p" id="p3p-text">El técnico llega en tu ventana, revisa el trabajo contigo y lo deja terminado, con el área limpia.</p></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="cita">
+    <div class="form-card">
+      <h2 data-i18n="formTitle">Agenda tu cita</h2>
+      <p class="sub" data-i18n="formSub">Déjanos tus datos y te confirmamos la ventana. Sin spam: solo tu cita.</p>
+      <p class="horario-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span data-i18n="horarioLbl">Horario de atención:</span> <span data-empresa="horario">Lun a sáb · 7:00 am a 7:00 pm</span></span></p>
+
+      <form id="form-cita" novalidate>
+        <div class="f-2">
+          <div class="f-row" id="row-nombre">
+            <label class="flabel" for="c-nombre" data-i18n="fNombre">Nombre completo</label>
+            <input type="text" id="c-nombre" name="nombre" autocomplete="name" data-i18n-ph="phNombre" placeholder="Tu nombre">
+            <p class="field-err" data-i18n="errReq">Este campo es necesario.</p>
+          </div>
+          <div class="f-row" id="row-telefono">
+            <label class="flabel" for="c-telefono" data-i18n="fTelefono">Teléfono (celular)</label>
+            <input type="tel" id="c-telefono" name="telefono" autocomplete="tel" inputmode="tel" data-i18n-ph="phTelefono" placeholder="(602) 000-0000">
+            <p class="field-err" data-i18n="errTel">Escribe un teléfono válido de 10 dígitos.</p>
+          </div>
+        </div>
+        <div class="f-row" id="row-email">
+          <label class="flabel" for="c-email"><span data-i18n="fEmail">Correo electrónico</span> <span class="opt" data-i18n="fOpcional">(opcional)</span></label>
+          <input type="email" id="c-email" name="email" autocomplete="email" data-i18n-ph="phEmail" placeholder="tu@correo.com">
+          <p class="field-err" data-i18n="errEmail">Ese correo no se ve válido; revísalo o déjalo vacío.</p>
+        </div>
+        <div class="f-2">
+          <div class="f-row">
+            <label class="flabel" for="c-direccion"><span data-i18n="fDireccion">Dirección del servicio</span> <span class="opt" data-i18n="fOpcional">(opcional)</span></label>
+            <input type="text" id="c-direccion" name="direccion" autocomplete="street-address" data-i18n-ph="phDireccion" placeholder="Calle y número">
+          </div>
+          <div class="f-row" id="row-zip">
+            <label class="flabel" for="c-zip" data-i18n="fZip">Código postal (ZIP)</label>
+            <input type="text" id="c-zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="85001">
+            <p class="field-err" data-i18n="errZip">Escribe un ZIP válido.</p>
+          </div>
+        </div>
+        <div class="f-row" id="row-servicio">
+          <label class="flabel" for="c-servicio" data-i18n="fServicio">¿Qué servicio necesitas?</label>
+          <select id="c-servicio" name="servicio">
+            <option value="" data-i18n="sv0">Elige una opción…</option>
+            <option value="water-heater-reparacion" data-i18n="sv1">Water heater: no calienta / falla</option>
+            <option value="water-heater-instalacion" data-i18n="sv2">Water heater: instalación nueva</option>
+            <option value="fuga" data-i18n="sv3">Fuga de agua</option>
+            <option value="drenaje" data-i18n="sv4">Drenaje tapado</option>
+            <option value="otro" data-i18n="sv5">Otro servicio de plomería</option>
+          </select>
+          <p class="field-err" data-i18n="errReq">Este campo es necesario.</p>
+        </div>
+        <div class="f-2">
+          <div class="f-row" id="row-fecha">
+            <label class="flabel" for="c-fecha"><span data-i18n="fFecha">Fecha preferida</span> <span class="opt" data-i18n="fOpcional">(opcional)</span></label>
+            <input type="date" id="c-fecha" name="fecha">
+            <p class="field-err" data-i18n="errFecha">Esa fecha ya pasó; elige una de hoy en adelante.</p>
+          </div>
+          <div class="f-row" id="row-ventana">
+            <label class="flabel" for="c-ventana" data-i18n="fVentana">Ventana de horario preferida</label>
+            <select id="c-ventana" name="ventana">
+              <option value="" data-i18n="sv0">Elige una opción…</option>
+              <option value="hoy-antes-posible" data-i18n="v1">Hoy, lo antes posible</option>
+              <option value="manana-am" data-i18n="v2">Mañana en la mañana (8–12)</option>
+              <option value="manana-pm" data-i18n="v3">Mañana en la tarde (12–5)</option>
+              <option value="esta-semana" data-i18n="v4">Esta semana, me ajusto</option>
+            </select>
+            <p class="field-err" data-i18n="errReq">Este campo es necesario.</p>
+            <p class="mini-note" data-i18n="notaHoy">¿Pides «hoy» fuera del horario de atención? Te confirmamos la primera ventana del siguiente día hábil.</p>
+          </div>
+        </div>
+        <div class="f-row">
+          <label class="flabel" for="c-notas"><span data-i18n="fNotas">Notas</span> <span class="opt" data-i18n="fOpcional">(opcional)</span></label>
+          <textarea id="c-notas" name="notas" data-i18n-ph="phNotas" placeholder="Cuéntanos qué está pasando: desde cuándo, dónde está el water heater, etc."></textarea>
+        </div>
+
+        <div class="consent" id="row-consent">
+          <input type="checkbox" id="c-consent">
+          <label for="c-consent"><span data-i18n="consentTxt">Autorizo que ACON Advertising y la compañía de servicio me contacten por llamada, mensaje de texto y correo sobre mi cita, y que mis datos se compartan con esa compañía para atenderla. Pueden aplicar tarifas de mensajes; responde STOP para cancelar. Sin compromiso de compra.</span> <a href="../../privacy.html" target="_blank" rel="noopener" data-i18n="consentPriv">Política de privacidad</a></label>
+        </div>
+        <p class="field-err" id="err-consent" style="margin:-8px 0 12px;" data-i18n="errConsent">Marca la casilla para poder contactarte por tu cita.</p>
+
+        <input type="text" id="c-honey" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;" aria-hidden="true">
+        <button type="submit" class="btn-main btn-submit" id="btn-cita" data-i18n="ctaMain">Agendar mi cita</button>
+        <p class="fineprint" data-i18n="diagNota">Agendar no cuesta nada. Si tu servicio lleva cargo de diagnóstico, te lo decimos al confirmar, antes de la visita.</p>
+        <div class="form-err" id="form-err" data-i18n="formErr">No pudimos enviar tu cita. Inténtalo de nuevo o llámanos por teléfono.</div>
+        <p class="fineprint" data-i18n="fineprint">Tu información llega a nuestro sistema de citas y solo se usa para atender tu servicio.</p>
+      </form>
+
+      <div class="ok-panel" id="ok-panel" role="status">
+        <div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+        <h3 data-i18n="okTitle">¡Cita recibida!</h3>
+        <p data-i18n="okBody">Ya está en nuestro sistema. Te contactamos en breve para confirmar tu ventana exacta.</p>
+        <p id="ok-detail" style="font-weight:700; color:var(--deep);"></p>
+        <p><span data-empresa="plazo">Te confirmamos en un máximo de 2 horas dentro del horario de atención.</span> <span data-i18n="okCall">Si pasa ese plazo y no te contactamos, llámanos al</span> <a data-empresa-tel href="tel:+16025550147" style="color:var(--brand); font-weight:700;"><span data-empresa="telefono">(602) 555-0147</span></a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="fname" data-empresa="nombre">Plomería Ejemplo &amp; Water Heaters</p>
+    <p><span data-i18n="footZone">Zona de servicio:</span> <span data-empresa="zona">Phoenix y área metropolitana</span></p>
+    <p><span data-i18n="footCall">¿Prefieres llamar?</span> <a data-empresa-tel href="tel:+16025550147"><span data-empresa="telefono">(602) 555-0147</span></a></p>
+    <p id="lic-row" style="display:none"><span data-i18n="footLic">Licencia ROC de Arizona:</span> <span data-empresa="licencia"></span></p>
+    <span class="demo-tag" data-demo-only data-i18n="demoTag">Plantilla demo — ACON</span>
+    <p class="legal"><span data-i18n="legalLine">Sistema de citas operado por ACON Advertising para esta compañía. Tu información se usa solo para atender tu servicio.</span><br>
+    <a href="../../privacy.html" data-i18n="consentPriv">Política de privacidad</a> · <a href="../../terms.html" data-i18n="legalTerms">Términos de uso</a></p>
+  </footer>
+
+</div>
+
+<div class="sticky-bar" aria-hidden="false">
+  <a class="sb-main" href="#cita" data-i18n="ctaMain">Agendar mi cita</a>
+  <a class="sb-call" data-empresa-tel href="tel:+16025550147"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span data-i18n="callShort">Llamar</span></a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ════════════════════════════════════════════════════════════════════
+     CONFIGURACIÓN DE LA COMPAÑÍA — bloque (b) de 2. Al clonar, edita
+     SOLO este objeto con los datos REALES verificados de la compañía.
+     telefonoHref: solo dígitos con código de país (ej. +16025550147).
+     ════════════════════════════════════════════════════════════════════ */
+  var EMPRESA = {
+    slug: "plomero-demo",
+    demo: true,               // true = compañía ficticia: se muestran las marcas DEMO y el título lo dice. En un clon real va en false.
+    nombre: "Plomería Ejemplo & Water Heaters",
+    nombreEn: "Example Plumbing & Water Heaters",
+    nombreCorto: "PLOMERÍA EJEMPLO",
+    nombreCortoEn: "EXAMPLE PLUMBING",
+    telefono: "(602) 555-0147",
+    telefonoHref: "tel:+16025550147",
+    zona: { es: "Phoenix y área metropolitana", en: "Phoenix metro area" },
+    horario: { es: "Lun a sáb · 7:00 am a 7:00 pm", en: "Mon–Sat · 7:00 am to 7:00 pm" },
+    plazo: { es: "Te confirmamos en un máximo de 2 horas dentro del horario de atención.", en: "We confirm within 2 hours during business hours at the latest." },
+    licencia: "",             // OBLIGATORIO para publicar un clon: licencia ROC de Arizona VERIFICADA de la compañía. Vacío = no se muestra y la página no sale de la puerta.
+    /* AFIRMACIONES — todas en false por defecto. Activa una SOLO con la
+       verificación escrita de la compañía real (paso 3 de clonación).
+       Con el flag apagado, el texto de esa promesa NO aparece en la página. */
+    claims: { garantia: false, precioAntes: false, mismoDia: false, permisos: false, refacciones: false }
+  };
+
+  var LEAD_ENDPOINT = "https://manitoba-campbell-height-think.trycloudflare.com/lead"; // TEMPORAL (túnel) — mismo endpoint que uswater.net y aconadvertising.com
+
+  var I18N = {
+    es: {
+      docTitleBase: "Agenda tu cita de plomería | ",
+      metaDemo: "Plantilla de demostración con una compañía ficticia. ",
+      metaDesc: "Reparación e instalación de water heaters y plomería en Phoenix. Agenda tu cita en un minuto y te confirmamos tu ventana de horario.",
+      brandSub: "Water heaters · Plomería",
+      kicker: "Cita de servicio · Phoenix",
+      h1a: "¿Sin agua caliente?", h1b: "¿Una fuga que ", h1c: "no espera?",
+      heroLead: "Agenda tu cita en un minuto: dinos qué pasa y en qué ventana puedes recibirnos. Te confirmamos por teléfono o mensaje antes de salir — sin formularios eternos ni vueltas.",
+      ctaMain: "Agendar mi cita",
+      heroNote: "Agendar es gratis y sin compromiso. Solo te contactamos por tu cita.",
+      t1b: "Tu ventana, confirmada", t1s: "Te confirmamos la ventana exacta antes de la visita.",
+      t2b: "Trabajo con garantía", t2s: "Mano de obra garantizada por escrito en cada servicio.",
+      t3b: "Precio antes de empezar", t3s: "Sabes cuánto cuesta antes de que toquemos una llave.",
+      svcTitle: "Qué resolvemos en la visita",
+      svcSub: "Elige el servicio en el formulario y llegamos con las refacciones más comunes de ese trabajo.",
+      svcSubBase: "Elige el servicio en el formulario y cuéntanos qué está pasando.",
+      s1t: "Water heater que no calienta", s1p: "Agua tibia, ruidos, óxido o goteo en el tanque: diagnóstico y reparación de calentadores de tanque y tankless.",
+      s2t: "Instalación de water heater nuevo", s2p: "Retiramos el viejo e instalamos el nuevo el mismo día en la mayoría de los casos, con permisos y conexiones a código.",
+      s2pBase: "Retiramos el viejo e instalamos el nuevo con la instalación completa, listo para usar.",
+      p3pBase: "El técnico llega en tu ventana, revisa el trabajo contigo y lo deja terminado, con el área limpia.",
+      s3t: "Fugas y tubería", s3p: "Fugas visibles o escondidas, llaves que gotean, presión irregular y tubería dañada por el agua dura de Phoenix.",
+      s4t: "Drenajes y servicio general", s4p: "Destapes, inodoros, regaderas y revisión general de plomería de la casa.",
+      howTitle: "Así de simple es tu cita",
+      p1t: "Pides tu cita aquí", p1p: "Un minuto: tus datos, el servicio y la ventana que te queda bien.",
+      p2t: "Te confirmamos", p2p: "Te contactamos para confirmar la ventana exacta y qué debe estar listo en casa.",
+      p3t: "Llegamos y resolvemos", p3p: "El técnico llega en tu ventana, te dice el precio antes de empezar y deja el trabajo garantizado por escrito.",
+      formTitle: "Agenda tu cita",
+      formSub: "Déjanos tus datos y te confirmamos la ventana. Sin spam: solo tu cita.",
+      horarioLbl: "Horario de atención:",
+      callShort: "Llamar",
+      fFecha: "Fecha preferida",
+      notaHoy: "¿Pides «hoy» fuera del horario de atención? Te confirmamos la primera ventana del siguiente día hábil.",
+      diagNota: "Agendar no cuesta nada. Si tu servicio lleva cargo de diagnóstico, te lo decimos al confirmar, antes de la visita.",
+      okServicio: "Servicio", okVentana: "Ventana",
+      okCall: "Si pasa ese plazo y no te contactamos, llámanos al",
+      footLic: "Licencia ROC de Arizona:",
+      fNombre: "Nombre completo", fTelefono: "Teléfono (celular)",
+      fEmail: "Correo electrónico", fOpcional: "(opcional)",
+      fDireccion: "Dirección del servicio", fZip: "Código postal (ZIP)",
+      fServicio: "¿Qué servicio necesitas?", fVentana: "Ventana de horario preferida",
+      fNotas: "Notas",
+      phNombre: "Tu nombre", phTelefono: "(602) 000-0000", phEmail: "tu@correo.com",
+      phDireccion: "Calle y número", phNotas: "Cuéntanos qué está pasando: desde cuándo, dónde está el water heater, etc.",
+      sv0: "Elige una opción…",
+      sv1: "Water heater: no calienta / falla", sv2: "Water heater: instalación nueva",
+      sv3: "Fuga de agua", sv4: "Drenaje tapado", sv5: "Otro servicio de plomería",
+      v1: "Hoy, lo antes posible", v2: "Mañana en la mañana (8–12)", v3: "Mañana en la tarde (12–5)", v4: "Esta semana, me ajusto",
+      w1: "Ese día, lo antes posible", w2: "Ese día en la mañana (8–12)", w3: "Ese día en la tarde (12–5)", w4: "Ese día, me ajusto",
+      errFecha: "Esa fecha ya pasó; elige una de hoy en adelante.",
+      errReq: "Este campo es necesario.", errTel: "Escribe un teléfono válido de 10 dígitos.", errZip: "Escribe un ZIP válido.",
+      errEmail: "Ese correo no se ve válido; revísalo o déjalo vacío.",
+      errConsent: "Marca la casilla para poder contactarte por tu cita.",
+      consentTxt: "Autorizo que ACON Advertising y la compañía de servicio me contacten por llamada, mensaje de texto y correo sobre mi cita, y que mis datos se compartan con esa compañía para atenderla. Pueden aplicar tarifas de mensajes; responde STOP para cancelar. Sin compromiso de compra.",
+      consentPriv: "Política de privacidad",
+      formErr: "No pudimos enviar tu cita. Inténtalo de nuevo o llámanos por teléfono.",
+      fineprint: "Tu información llega a nuestro sistema de citas y solo se usa para atender tu servicio.",
+      okTitle: "¡Cita recibida!", okBody: "Ya está en nuestro sistema. Te contactamos en breve para confirmar tu ventana exacta.",
+      footZone: "Zona de servicio:", footCall: "¿Prefieres llamar?",
+      demoTag: "Plantilla demo — ACON",
+      legalLine: "Sistema de citas operado por ACON Advertising para esta compañía. Tu información se usa solo para atender tu servicio.",
+      legalTerms: "Términos de uso",
+      sending: "Enviando…"
+    },
+    en: {
+      docTitleBase: "Book your plumbing appointment | ",
+      metaDemo: "Demo template with a fictional company. ",
+      metaDesc: "Water heater repair and installation plus plumbing in Phoenix. Book in one minute and we confirm your time window.",
+      brandSub: "Water heaters · Plumbing",
+      kicker: "Service appointment · Phoenix",
+      h1a: "No hot water?", h1b: "A leak that ", h1c: "can't wait?",
+      heroLead: "Book your appointment in one minute: tell us what's going on and which window works for you. We confirm by phone or text before heading out — no endless forms, no runaround.",
+      ctaMain: "Book my appointment",
+      heroNote: "Booking is free, no obligation. We only contact you about your appointment.",
+      t1b: "Your window, confirmed", t1s: "We confirm your exact window before the visit.",
+      t2b: "Work backed in writing", t2s: "Labor guaranteed in writing on every service.",
+      t3b: "Price before we start", t3s: "You know the cost before we touch a single wrench.",
+      svcTitle: "What we handle on the visit",
+      svcSub: "Pick the service in the form and we show up with the most common parts for that job.",
+      svcSubBase: "Pick the service in the form and tell us what's going on.",
+      s1t: "Water heater not heating", s1p: "Lukewarm water, noises, rust or a dripping tank: diagnosis and repair for tank and tankless heaters.",
+      s2t: "New water heater installation", s2p: "We remove the old unit and install the new one the same day in most cases, permitted and up to code.",
+      s2pBase: "We remove the old unit and install the new one fully hooked up, ready to use.",
+      p3pBase: "The tech arrives in your window, goes over the job with you and leaves it finished, with the area clean.",
+      s3t: "Leaks and piping", s3p: "Visible or hidden leaks, dripping faucets, uneven pressure and pipe damage from Phoenix hard water.",
+      s4t: "Drains and general service", s4p: "Clogs, toilets, showers and a full check of your home's plumbing.",
+      howTitle: "Booking is this simple",
+      p1t: "You book right here", p1p: "One minute: your info, the service and the window that fits you.",
+      p2t: "We confirm with you", p2p: "We reach out to lock the exact window and what to have ready at home.",
+      p3t: "We arrive and fix it", p3p: "The tech arrives in your window, quotes the price before starting and leaves the work guaranteed in writing.",
+      formTitle: "Book your appointment",
+      formSub: "Leave your info and we confirm your window. No spam: just your appointment.",
+      horarioLbl: "Business hours:",
+      callShort: "Call",
+      fFecha: "Preferred date",
+      notaHoy: "Asking for «today» outside business hours? We confirm the first window of the next business day.",
+      diagNota: "Booking costs nothing. If your service carries a diagnostic fee, we tell you when we confirm, before the visit.",
+      okServicio: "Service", okVentana: "Window",
+      okCall: "If that time passes and you haven't heard from us, call us at",
+      footLic: "Arizona ROC license:",
+      fNombre: "Full name", fTelefono: "Phone (mobile)",
+      fEmail: "Email", fOpcional: "(optional)",
+      fDireccion: "Service address", fZip: "ZIP code",
+      fServicio: "What service do you need?", fVentana: "Preferred time window",
+      fNotas: "Notes",
+      phNombre: "Your name", phTelefono: "(602) 000-0000", phEmail: "you@email.com",
+      phDireccion: "Street and number", phNotas: "Tell us what's happening: since when, where the water heater is, etc.",
+      sv0: "Choose one…",
+      sv1: "Water heater: not heating / failing", sv2: "Water heater: new installation",
+      sv3: "Water leak", sv4: "Clogged drain", sv5: "Other plumbing service",
+      v1: "Today, as soon as possible", v2: "Tomorrow morning (8–12)", v3: "Tomorrow afternoon (12–5)", v4: "This week, I'm flexible",
+      w1: "That day, as soon as possible", w2: "That day in the morning (8–12)", w3: "That day in the afternoon (12–5)", w4: "That day, I'm flexible",
+      errFecha: "That date has passed; pick today or later.",
+      errReq: "This field is required.", errTel: "Enter a valid 10-digit phone number.", errZip: "Enter a valid ZIP.",
+      errEmail: "That email doesn't look valid; check it or leave it blank.",
+      errConsent: "Check the box so we can contact you about your appointment.",
+      consentTxt: "I agree that ACON Advertising and the service company may contact me by call, text and email about my appointment, and that my information is shared with that company to handle it. Message rates may apply; reply STOP to opt out. No purchase required.",
+      consentPriv: "Privacy policy",
+      formErr: "We couldn't send your booking. Please try again or call us.",
+      fineprint: "Your information goes to our booking system and is only used to handle your service.",
+      okTitle: "Appointment received!", okBody: "It's in our system. We'll contact you shortly to confirm your exact window.",
+      footZone: "Service area:", footCall: "Prefer to call?",
+      demoTag: "Demo template — ACON",
+      legalLine: "Booking system operated by ACON Advertising for this company. Your information is only used to handle your service.",
+      legalTerms: "Terms of use",
+      sending: "Sending…"
+    }
+  };
+
+  var LANG = "es";
+  function empresaNombre(){ return (LANG === "en" && EMPRESA.nombreEn) ? EMPRESA.nombreEn : EMPRESA.nombre; }
+  function applyLang(lang){
+    LANG = lang;
+    var dict = I18N[lang];
+    document.getElementById("htmlRoot").setAttribute("lang", lang);
+    document.title = dict.docTitleBase + empresaNombre() + (EMPRESA.demo ? " (Demo)" : "");
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", (EMPRESA.demo ? dict.metaDemo : "") + dict.metaDesc);
+    document.querySelectorAll("[data-i18n]").forEach(function(n){
+      var k = n.getAttribute("data-i18n");
+      if (dict[k] != null) n.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(n){
+      var k = n.getAttribute("data-i18n-ph");
+      if (dict[k] != null) n.setAttribute("placeholder", dict[k]);
+    });
+    document.getElementById("lang-es").classList.toggle("active", lang === "es");
+    document.getElementById("lang-en").classList.toggle("active", lang === "en");
+    fillEmpresa();
+    applyClaims();
+    syncVentanaLabels();
+  }
+  function fillEmpresa(){
+    document.querySelectorAll("[data-empresa]").forEach(function(n){
+      var k = n.getAttribute("data-empresa");
+      if (k === "zona") n.textContent = EMPRESA.zona[LANG];
+      else if (k === "horario") n.textContent = EMPRESA.horario[LANG];
+      else if (k === "plazo") n.textContent = EMPRESA.plazo[LANG];
+      else if (k === "nombre") n.textContent = empresaNombre();
+      else if (k === "nombreCorto") n.textContent = (LANG === "en" && EMPRESA.nombreCortoEn) ? EMPRESA.nombreCortoEn : EMPRESA.nombreCorto;
+      else if (k === "licencia") n.textContent = EMPRESA.licencia || "";
+      else if (EMPRESA[k] != null) n.textContent = EMPRESA[k];
+    });
+    document.querySelectorAll("[data-empresa-tel]").forEach(function(n){
+      n.setAttribute("href", EMPRESA.telefonoHref);
+    });
+    var licRow = document.getElementById("lic-row");
+    if (licRow) licRow.style.display = EMPRESA.licencia ? "" : "none";
+    document.querySelectorAll("[data-demo-only]").forEach(function(n){
+      n.style.display = EMPRESA.demo ? "" : "none";
+    });
+  }
+  function applyClaims(){
+    var dict = I18N[LANG], c = EMPRESA.claims || {};
+    document.querySelectorAll("[data-claim]").forEach(function(n){
+      n.style.display = c[n.getAttribute("data-claim")] ? "" : "none";
+    });
+    var s2 = document.getElementById("s2p-text");
+    if (s2) s2.textContent = (c.mismoDia && c.permisos) ? dict.s2p : dict.s2pBase;
+    var p3 = document.getElementById("p3p-text");
+    if (p3) p3.textContent = (c.garantia && c.precioAntes) ? dict.p3p : dict.p3pBase;
+    var ss = document.getElementById("svcsub-text");
+    if (ss) ss.textContent = c.refacciones ? dict.svcSub : dict.svcSubBase;
+  }
+  /* Si el cliente eligió fecha, las ventanas se leen contra ESE día
+     («ese día en la mañana»), no contra hoy/mañana: sin contradicción. */
+  function syncVentanaLabels(){
+    var f = document.getElementById("c-fecha");
+    var sel = document.getElementById("c-ventana");
+    if (!f || !sel) return;
+    var dict = I18N[LANG], conFecha = !!f.value, vals = ["hoy-antes-posible", "manana-am", "manana-pm", "esta-semana"];
+    for (var i = 0; i < sel.options.length; i++){
+      var vi = vals.indexOf(sel.options[i].value);
+      if (vi >= 0) sel.options[i].text = dict[(conFecha ? "w" : "v") + (vi + 1)];
+    }
+  }
+  document.getElementById("lang-es").addEventListener("click", function(){ applyLang("es"); });
+  document.getElementById("lang-en").addEventListener("click", function(){ applyLang("en"); });
+  applyLang((navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es");
+
+  /* ---------- Envío de la cita ---------- */
+  var form = document.getElementById("form-cita");
+  function setErr(rowId, on){
+    var row = document.getElementById(rowId);
+    if (row) row.classList.toggle("has-err", !!on);
+    return !on;
+  }
+  function digits(s){ return (s || "").replace(/\D/g, ""); }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = document.getElementById("c-nombre").value.trim();
+    var telefono = document.getElementById("c-telefono").value.trim();
+    var email = document.getElementById("c-email").value.trim();
+    var direccion = document.getElementById("c-direccion").value.trim();
+    var fecha = document.getElementById("c-fecha").value;
+    var zip = document.getElementById("c-zip").value.trim();
+    var servicio = document.getElementById("c-servicio").value;
+    var ventana = document.getElementById("c-ventana").value;
+    var notas = document.getElementById("c-notas").value.trim();
+    var consent = document.getElementById("c-consent").checked;
+    var formErr = document.getElementById("form-err");
+    formErr.style.display = "none";
+
+    var ok = true, firstBad = null;
+    function mark(rowId, fieldId, valid){
+      if (!setErr(rowId, !valid)) { ok = false; if (!firstBad) firstBad = document.getElementById(fieldId); }
+    }
+    mark("row-nombre", "c-nombre", !!nombre);
+    var tel10 = digits(telefono); if (tel10.length === 11 && tel10.charAt(0) === "1") tel10 = tel10.slice(1);
+    mark("row-telefono", "c-telefono", tel10.length === 10 && tel10.charAt(0) !== "0" && !/^(\d)\1{9}$/.test(tel10));
+    mark("row-email", "c-email", !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    mark("row-zip", "c-zip", /^\d{5}(-\d{4})?$/.test(zip));
+    mark("row-servicio", "c-servicio", !!servicio);
+    mark("row-ventana", "c-ventana", !!ventana);
+    var hoyStr = (function(){ var t = new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); })();
+    mark("row-fecha", "c-fecha", !fecha || fecha >= hoyStr);
+    var consentRow = document.getElementById("row-consent");
+    var consentErr = document.getElementById("err-consent");
+    consentRow.classList.toggle("has-err", !consent);
+    consentErr.style.display = consent ? "none" : "block";
+    if (!consent) { ok = false; if (!firstBad) firstBad = document.getElementById("c-consent"); }
+    if (!ok) { if (firstBad) firstBad.focus(); return; }
+
+    var btn = document.getElementById("btn-cita");
+    btn.disabled = true; btn.textContent = I18N[LANG].sending;
+    var payload = {
+      tipo: "cita-plomero", compania: EMPRESA.slug, idioma: LANG,
+      nombre: nombre, telefono: telefono, email: email, direccion: direccion,
+      fecha: fecha, zip: zip, servicio: servicio, ventana: ventana, notas: notas,
+      consentimiento: "si", _honey: document.getElementById("c-honey").value
+    };
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok || !d.ok) throw new Error("send failed");
+        var svcSel = document.getElementById("c-servicio"), venSel = document.getElementById("c-ventana");
+        var fechaLegible = "";
+        if (fecha) {
+          var fd = new Date(fecha + "T12:00:00");
+          if (!isNaN(fd)) fechaLegible = fd.toLocaleDateString(LANG === "en" ? "en-US" : "es-US", { weekday: "short", day: "numeric", month: "short" });
+        }
+        document.getElementById("ok-detail").textContent =
+          I18N[LANG].okServicio + ": " + svcSel.options[svcSel.selectedIndex].text +
+          " · " + I18N[LANG].okVentana + ": " + venSel.options[venSel.selectedIndex].text +
+          (fechaLegible ? " · " + fechaLegible : "");
+        form.style.display = "none";
+        document.getElementById("ok-panel").style.display = "block";
+        document.getElementById("cita").scrollIntoView({ behavior: "smooth", block: "center" });
+      }); })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = I18N[LANG].ctaMain;
+        formErr.style.display = "block";
+      });
+  });
+  var fechaInput = document.getElementById("c-fecha");
+  if (fechaInput) {
+    var hoy = new Date(); fechaInput.min = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+    fechaInput.addEventListener("change", function(){ syncVentanaLabels(); var row = document.getElementById("row-fecha"); if (row) row.classList.remove("has-err"); });
+  }
+  ["c-nombre","c-telefono","c-email","c-zip","c-servicio","c-ventana"].forEach(function(id){
+    var n = document.getElementById(id);
+    n.addEventListener("input", function(){ var row = n.closest(".f-row"); if (row) row.classList.remove("has-err"); });
+    n.addEventListener("change", function(){ var row = n.closest(".f-row"); if (row) row.classList.remove("has-err"); });
+  });
+})();
+</script>
+</body>
+</html>

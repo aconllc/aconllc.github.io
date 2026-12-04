@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!--
+  PULSO DEL MERCADO — ACON Advertising (2026-12-04)
+  Noticias reales del mercado inmobiliario de Phoenix: tasas, foreclosures,
+  seguros e índices, cada una con su fuente citada. Los datos viven en
+  noticias-re.json (mismo origen); esta página los lee con fetch y los renderiza.
+  Patrón idéntico al Boletín del Agua de uswater.net, con la identidad de ACON.
+  Suscripción: POST JSON tipo "pulso-mercado" al mismo LEAD_ENDPOINT.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulso del mercado — Phoenix | ACON Advertising</title>
+<meta name="description" content="Noticias reales del mercado inmobiliario de Phoenix: hipotecas, foreclosures, seguros e índice de mercado, cada una con su fuente citada. Pulso del mercado de ACON Advertising.">
+<link rel="canonical" href="https://aconadvertising.com/noticias-real-estate.html">
+<link rel="alternate" hreflang="es" href="https://aconadvertising.com/noticias-real-estate.html">
+<link rel="alternate" hreflang="en" href="https://aconadvertising.com/noticias-real-estate-en.html">
+<link rel="alternate" hreflang="x-default" href="https://aconadvertising.com/noticias-real-estate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACON Advertising">
+<meta property="og:title" content="Pulso del mercado — Phoenix | ACON Advertising">
+<meta property="og:description" content="Hipotecas, foreclosures, seguros e índice de mercado de Phoenix, con su fuente citada.">
+<meta property="og:url" content="https://aconadvertising.com/noticias-real-estate.html">
+<meta property="og:locale" content="es_US">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b4f'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%23f2b33d' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07120D; --bg-2:#0D1B14; --bg-3:#12241A;
+    --line:rgba(255,255,255,.09); --glass:rgba(255,255,255,.045);
+    --text:#F2F5F1; --muted:#A9B4AB;
+    --brand:#0E6B4F; --brand-deep:#083F30;
+    --accent:#F2B33D; --accent-ink:#231A05;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.35),0 30px 60px -20px rgba(0,0,0,.7);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.12;letter-spacing:-.02em;color:var(--text)}
+  h2{font-size:clamp(1.7rem,4.2vw,2.5rem);font-weight:800;margin-bottom:12px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  section{padding:56px 0}
+  .lead{font-size:1.13rem;color:var(--muted);max-width:700px}
+  /* ---------- Barra superior ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(7,18,13,.9);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;margin-right:auto}
+  .brand .mark{width:38px;height:38px;border-radius:11px;background:var(--brand);color:var(--accent);font-family:"Sora",sans-serif;font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none}
+  .brand b{font-family:"Sora",sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-.01em;display:block;line-height:1}
+  .brand small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+  .menulink{color:#fff;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+  .menulink:hover{color:var(--accent)}
+  .langlink{color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none;border-bottom:1px dotted var(--accent)}
+  @media(max-width:760px){.brand small{display:none}}
+  /* ---------- Encabezado ---------- */
+  .hero{background:linear-gradient(160deg,var(--bg) 0%,var(--brand-deep) 55%,var(--brand) 135%);color:#fff;position:relative;overflow:hidden;padding:64px 0 72px}
+  .hero h1{color:#fff;font-size:clamp(2.05rem,5.6vw,3.35rem);font-weight:800;max-width:820px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.sub{font-size:clamp(1.04rem,2.4vw,1.27rem);color:#dfeee6;max-width:700px;margin-top:18px}
+  /* ---------- Noticia destacada (rotación) ---------- */
+  .feat{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:34px 34px 26px;position:relative;overflow:hidden}
+  .feat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--accent),var(--brand))}
+  .feat .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:5px 12px;border-radius:999px}
+  .fecha{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .feat h3{font-size:clamp(1.45rem,3.4vw,2.05rem);font-weight:800;margin-bottom:12px}
+  .feat p{font-size:1.06rem;color:#cfdccf;max-width:820px}
+  .fuente{margin-top:16px;font-size:.92rem;color:var(--muted)}
+  .fuente a{color:var(--accent);font-weight:800;text-decoration:none}
+  .fuente a:hover{text-decoration:underline}
+  .feat-nav{display:flex;align-items:center;gap:14px;margin-top:22px}
+  .arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--text);font-size:1.25rem;font-weight:800;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .arrow:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .dots{display:flex;gap:8px;margin:0 auto}
+  .dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:all .2s}
+  .dot.on{background:var(--accent);transform:scale(1.25)}
+  .fade{animation:featin .45s ease}
+  @keyframes featin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+  /* ---------- Lista de noticias ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .news-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .news-card .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  .news-card .tag{background:rgba(242,179,61,.16);color:var(--accent)}
+  .news-card h3{font-size:1.22rem;font-weight:800;margin-bottom:8px}
+  .news-card p{color:#cfdccf;font-size:.99rem;flex:1}
+  .news-card .fuente{margin-top:14px}
+  .vacio{background:var(--bg-2);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted);font-weight:600}
+  /* ---------- Suscripción ---------- */
+  .subs{background:linear-gradient(150deg,var(--brand-deep),var(--brand) 130%);border:1px solid rgba(242,179,61,.35);border-radius:22px;color:#fff;padding:38px 34px;box-shadow:var(--shadow-lg)}
+  .subs h2{color:#fff}
+  .subs p{color:#dfeee6;max-width:640px}
+  .subs form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:22px;align-items:start}
+  @media(max-width:860px){.subs form{grid-template-columns:1fr}}
+  .subs label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#ffe1a1;margin-bottom:6px}
+  .subs input[type="text"],.subs input[type="email"]{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:1rem;font-family:inherit}
+  .subs input::placeholder{color:#b9cdc0}
+  .subs .consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#dfeee6}
+  .subs .consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+  .subs button{background:linear-gradient(180deg,#FFC95E,var(--accent));color:var(--accent-ink);border:0;font-weight:800;font-size:1rem;padding:14px 26px;border-radius:12px;cursor:pointer;box-shadow:0 10px 24px rgba(242,179,61,.35);white-space:nowrap;align-self:end;font-family:"Sora",sans-serif}
+  .subs button:disabled{opacity:.6;cursor:wait}
+  .form-msg{grid-column:1/-1;font-weight:700;font-size:.98rem;display:none}
+  .form-msg.ok{color:#aef0c1}
+  .form-msg.err{color:#ffc4c4}
+  /* ---------- CTA servicio + nota ---------- */
+  .svc-cta{background:var(--bg-2);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px 34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .svc-cta h3{font-size:1.35rem;font-weight:800;max-width:560px}
+  .svc-cta p{color:var(--muted);max-width:560px;margin-top:6px}
+  .btn-cta{display:inline-block;background:linear-gradient(180deg,#FFC95E,var(--accent));color:var(--accent-ink);text-decoration:none;font-weight:800;padding:15px 28px;border-radius:999px;box-shadow:0 12px 26px rgba(242,179,61,.3);white-space:nowrap;font-family:"Sora",sans-serif}
+  .honest{margin-top:26px;font-size:.95rem;color:var(--muted);border-left:4px solid var(--accent);background:var(--bg-2);padding:16px 20px;border-radius:0 14px 14px 0}
+  footer{background:var(--bg-2);color:var(--muted);padding:36px 0;margin-top:8px;border-top:1px solid var(--line)}
+  footer a{color:#fff}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ACON Advertising — página principal">
+      <span class="mark">A</span>
+      <span><b>ACON Advertising</b><small>Phoenix, AZ</small></span>
+    </a>
+    <a class="menulink" href="index.html">← Página principal</a>
+    <a class="langlink" href="noticias-real-estate-en.html">EN</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker">ACON · Datos del mercado</span>
+    <h1>Pulso del mercado — <em>Phoenix</em></h1>
+    <p class="sub">Hipotecas, foreclosures, seguros y el índice de mercado de Phoenix, con su fuente citada. Sin inventar nada: lo que salió, tal como salió.</p>
+  </div>
+</div>
+
+<section aria-label="Noticia destacada">
+  <div class="wrap">
+    <div class="feat" id="feat">
+      <div id="feat-body">
+        <p class="fecha">Cargando las noticias…</p>
+      </div>
+      <div class="feat-nav" id="feat-nav" style="display:none">
+        <button class="arrow" id="feat-prev" type="button" aria-label="Noticia anterior">‹</button>
+        <div class="dots" id="feat-dots" role="tablist" aria-label="Elegir noticia destacada"></div>
+        <button class="arrow" id="feat-next" type="button" aria-label="Noticia siguiente">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Todas las noticias" style="padding-top:0">
+  <div class="wrap">
+    <h2>Todas las noticias</h2>
+    <p class="lead">Cada dato del mercado, en orden de fecha, con el enlace a su fuente original.</p>
+    <div class="grid" id="news-grid"></div>
+    <div class="vacio" id="news-empty" style="display:none">Por el momento no pudimos cargar las noticias. Vuelve a intentarlo en unos minutos.</div>
+  </div>
+</section>
+
+<section aria-label="Suscripción al pulso" style="padding-top:0">
+  <div class="wrap">
+    <div class="subs">
+      <h2>Recibe el Pulso del mercado</h2>
+      <p>Cuando salga un dato nuevo del mercado de Phoenix — tasas, foreclosures, precios — te lo mandamos por correo. Sin spam y sin vender tus datos.</p>
+      <form id="form-pulso" novalidate>
+        <div>
+          <label for="p-nombre">Tu nombre *</label>
+          <input type="text" id="p-nombre" name="nombre" autocomplete="name" placeholder="Ej. María López" required>
+        </div>
+        <div>
+          <label for="p-email">Tu correo electrónico *</label>
+          <input type="email" id="p-email" name="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <button type="submit" id="btn-pulso">Suscribirme →</button>
+        <label class="consent" for="p-consent">
+          <input type="checkbox" id="p-consent" required>
+          <span>Acepto recibir el Pulso del mercado de ACON Advertising por correo electrónico. Puedo cancelar cuando quiera.</span>
+        </label>
+        <p class="form-msg" id="pulso-ok" role="status">✅ Listo — ya estás en la lista del pulso. Te llegará el próximo dato que publiquemos.</p>
+        <p class="form-msg err" id="pulso-err" role="alert">Algo falló al suscribirte. Revisa tus datos y tu conexión, e inténtalo otra vez.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Servicio inmobiliario" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-cta">
+      <div>
+        <h3>¿Compras, vendes o inviertes en Phoenix?</h3>
+        <p>En ACON trabajamos el mercado de Phoenix con datos: mercado, distress y oportunidades. Si quieres que revisemos tu caso con los números reales de tu zona, hablemos.</p>
+      </div>
+      <a class="btn-cta" href="tel:+16237778676">📞 (623) 777-8676</a>
+    </div>
+    <p class="honest"><b>Nota de honestidad:</b> Publicamos cada nota tal como salió, con su fuente enlazada. Las cifras son de las fuentes citadas, no nuestras.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>ACON Advertising</b> — agencia y datos para negocios locales e inmobiliarios en Phoenix.</p>
+    <p style="margin-top:10px">Phoenix, AZ · <a href="tel:+16237778676">(623) 777-8676</a></p>
+    <p style="margin-top:18px"><a href="privacy.html" style="font-weight:800">Política de privacidad</a> · <a href="terms.html" style="font-weight:800">Términos de uso</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var LEAD_ENDPOINT = "https://manitoba-campbell-height-think.trycloudflare.com/lead"; // TEMPORAL (túnel) — mismo endpoint que uswater.net
+  var LANG = "es";
+  var ROTATE_MS = 6500;
+
+  function fmtFecha(iso){
+    var d = new Date(iso + "T12:00:00Z");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("es-US", { year:"numeric", month:"long", day:"numeric", timeZone:"UTC" });
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fuenteLinea(item){
+    var p = el("p", "fuente");
+    p.appendChild(document.createTextNode("Fuente: "));
+    var a = el("a", null, item.fuente);
+    a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+    p.appendChild(a);
+    return p;
+  }
+  function metaLinea(item){
+    var m = el("div", "meta");
+    m.appendChild(el("span", "tag", item["tag_" + LANG]));
+    m.appendChild(el("span", "fecha", fmtFecha(item.fecha)));
+    return m;
+  }
+
+  var items = [], idx = 0, timer = null;
+  var featBody = document.getElementById("feat-body");
+  var featNav = document.getElementById("feat-nav");
+  var dotsBox = document.getElementById("feat-dots");
+
+  function renderFeat(){
+    var item = items[idx];
+    featBody.innerHTML = "";
+    var box = el("div", "fade");
+    box.appendChild(metaLinea(item));
+    box.appendChild(el("h3", null, item["titulo_" + LANG]));
+    box.appendChild(el("p", null, item["texto_" + LANG]));
+    box.appendChild(fuenteLinea(item));
+    featBody.appendChild(box);
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === idx);
+  }
+  function go(n){
+    idx = (n + items.length) % items.length;
+    renderFeat();
+  }
+  function startTimer(){
+    stopTimer();
+    timer = setInterval(function(){ go(idx + 1); }, ROTATE_MS);
+  }
+  function stopTimer(){ if (timer) { clearInterval(timer); timer = null; } }
+
+  function renderAll(data){
+    items = data;
+    /* Destacada rotando */
+    dotsBox.innerHTML = "";
+    items.forEach(function(_, i){
+      var d = el("button", "dot");
+      d.type = "button";
+      d.setAttribute("aria-label", "Noticia " + (i + 1));
+      d.addEventListener("click", function(){ go(i); startTimer(); });
+      dotsBox.appendChild(d);
+    });
+    featNav.style.display = items.length > 1 ? "flex" : "none";
+    go(0);
+    if (items.length > 1) startTimer();
+    var feat = document.getElementById("feat");
+    feat.addEventListener("mouseenter", stopTimer);
+    feat.addEventListener("mouseleave", startTimer);
+    feat.addEventListener("focusin", stopTimer);
+    feat.addEventListener("focusout", startTimer);
+    document.getElementById("feat-prev").addEventListener("click", function(){ go(idx - 1); startTimer(); });
+    document.getElementById("feat-next").addEventListener("click", function(){ go(idx + 1); startTimer(); });
+    /* Lista completa */
+    var grid = document.getElementById("news-grid");
+    grid.innerHTML = "";
+    items.forEach(function(item){
+      var card = el("article", "news-card");
+      card.appendChild(metaLinea(item));
+      card.appendChild(el("h3", null, item["titulo_" + LANG]));
+      card.appendChild(el("p", null, item["texto_" + LANG]));
+      card.appendChild(fuenteLinea(item));
+      grid.appendChild(card);
+    });
+  }
+
+  fetch("noticias-re.json", { cache: "no-cache" })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(data){
+      if (!Array.isArray(data) || !data.length) throw new Error("sin datos");
+      renderAll(data);
+    })
+    .catch(function(){
+      featBody.innerHTML = "";
+      featBody.appendChild(el("p", "fecha", "Por el momento no pudimos cargar las noticias. Vuelve a intentarlo en unos minutos."));
+      document.getElementById("news-empty").style.display = "block";
+    });
+
+  /* Suscripción al pulso */
+  var form = document.getElementById("form-pulso");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nombre = document.getElementById("p-nombre").value.trim();
+    var email = document.getElementById("p-email").value.trim();
+    var consent = document.getElementById("p-consent").checked;
+    var okMsg = document.getElementById("pulso-ok");
+    var errMsg = document.getElementById("pulso-err");
+    okMsg.style.display = "none"; errMsg.style.display = "none";
+    if (!nombre || !email || !consent) { errMsg.style.display = "block"; return; }
+    var btn = document.getElementById("btn-pulso");
+    btn.disabled = true; btn.textContent = "Enviando…";
+    var payload = { tipo: "pulso-mercado", idioma: "es", nombre: nombre, email: email, consentimiento: "si" };
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+        if (!r.ok || !d.ok) throw new Error("send failed");
+        form.reset();
+        btn.disabled = false; btn.textContent = "Suscribirme →";
+        okMsg.style.display = "block";
+      }); })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Suscribirme →";
+        errMsg.style.display = "block";
+      });
+  });
+})();
+</script>
+</body>
+</html>

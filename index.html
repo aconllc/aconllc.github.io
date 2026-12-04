@@ -780,6 +780,48 @@ details p{color:var(--muted); margin-top:7px; max-width:68ch;}
 
 </div>
 
+<!-- ================= TIRA: PULSO DEL MERCADO ================= -->
+<style>
+.pulso-strip{display:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);}
+.pulso-strip .in{max-width:var(--container);margin-inline:auto;padding:14px var(--gutter);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.pulso-strip .plabel{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap;}
+.pulso-strip a.head{color:var(--text);text-decoration:none;font-family:"Sora",sans-serif;font-weight:700;font-size:16.5px;flex:1;min-width:220px;}
+.pulso-strip a.head:hover{color:var(--accent);}
+.pulso-strip .go{color:var(--accent);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;}
+.pulso-strip .fade2{animation:pulsoin .45s ease;}
+@keyframes pulsoin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+</style>
+<div class="pulso-strip" id="pulso-strip">
+  <div class="in">
+    <span class="plabel">📈 Pulso del mercado / Market pulse</span>
+    <a class="head" id="pulso-head" href="noticias-real-estate.html">…</a>
+    <a class="go" href="noticias-real-estate.html">Ver todas →</a>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var strip = document.getElementById("pulso-strip");
+  var head = document.getElementById("pulso-head");
+  if (!strip || !head) return;
+  fetch("noticias-re.json", { cache: "no-cache" })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(function(data){
+      if (!Array.isArray(data) || !data.length) throw new Error("sin datos");
+      var i = 0;
+      function show(){
+        head.textContent = data[i].titulo_es;
+        head.classList.remove("fade2"); void head.offsetWidth; head.classList.add("fade2");
+        i = (i + 1) % data.length;
+      }
+      show();
+      strip.style.display = "block";
+      if (data.length > 1) setInterval(show, 5000);
+    })
+    .catch(function(){ strip.style.display = "none"; });
+})();
+</script>
+
 <!-- ================= FOOTER + SET LEGAL + WORDMARK ================= -->
 <footer class="site-footer">
   <div class="footer-grid">

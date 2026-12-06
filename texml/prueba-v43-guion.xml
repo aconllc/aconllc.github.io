@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="35"><Pause length="1"/></Gather>
+  <Say language="es-MX">Hola, buenas tardes. Tengo un negocio de plomería aquí en Salt Lake City y me interesa lo del empleado digital. Pero antes que nada, ¿cuánto cuesta al mes?</Say>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="35"><Pause length="1"/></Gather>
+  <Say language="es-MX">Pues mire, lo que pasa es que pierdo muchas llamadas cuando estoy en un trabajo. Como diez por semana se me van al buzón, y esos clientes ya no regresan: marcan al siguiente de la lista.</Say>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="35"><Pause length="1"/></Gather>
+  <Say language="es-MX">Cada trabajo que pierdo son como trescientos o cuatrocientos dólares. Sí me duele, la verdad. Por eso ando buscando algo que conteste por mí.</Say>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="35"><Pause length="1"/></Gather>
+  <Say language="es-MX">Soy Miguel Torres, de Torres Plumbing. Mi celular es este mismo número. ¿Me prepara la demo para escucharla?</Say>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="35"><Pause length="1"/></Gather>
+  <Say language="es-MX">Sí, perfecto. Muchas gracias.</Say>
+  <Gather input="speech" language="es-MX" speechTimeout="auto" timeout="25"><Pause length="1"/></Gather>
+  <Hangup/>
+</Response>

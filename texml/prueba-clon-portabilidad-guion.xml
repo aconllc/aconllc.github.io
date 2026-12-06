@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="12"/>
+  <Say voice="Polly.Lupe" language="es-MX">Hola Ángela, soy Francisco Lozano. Pregunta rápida: si un cliente mío quiere conservar su número de siempre, ¿cuánto cuesta el porteo y cómo queda su renta después?</Say>
+  <Pause length="70"/>
+  <Say voice="Polly.Lupe" language="es-MX">Perfecto, Ángela, me quedó claro. Muchas gracias.</Say>
+  <Pause length="15"/>
+  <Hangup/>
+</Response>

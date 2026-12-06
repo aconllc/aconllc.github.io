@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="12"/>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@ee1fed2bb733b35d262ecd0de290f9e07fa21084/texml/audio-v43/l1-ruido.mp3</Play>
+  <Pause length="15"/>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@ee1fed2bb733b35d262ecd0de290f9e07fa21084/texml/audio-v43/l2-ruido.mp3</Play>
+  <Pause length="15"/>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@ee1fed2bb733b35d262ecd0de290f9e07fa21084/texml/audio-v43/l3-ruido.mp3</Play>
+  <Pause length="15"/>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@ee1fed2bb733b35d262ecd0de290f9e07fa21084/texml/audio-v43/l4-ruido.mp3</Play>
+  <Pause length="18"/>
+  <Hangup/>
+</Response>

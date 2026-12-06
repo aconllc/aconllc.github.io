@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Response>
   <Pause length="12"/>
-  <Say language="es-MX">Hola, buenas tardes. Tengo un negocio de plomería aquí en Salt Lake City y me interesa lo del empleado digital. Pero antes que nada, ¿cuánto cuesta al mes?</Say>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@6e08357d21fc8a439c9e81d79b34d05ab1b64f87/texml/audio-v43/s1.mp3</Play>
   <Pause length="14"/>
-  <Say language="es-MX">Pues mire, lo que pasa es que pierdo muchas llamadas cuando estoy en un trabajo. Como diez por semana se me van al buzón, y esos clientes ya no regresan: marcan al siguiente de la lista.</Say>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@6e08357d21fc8a439c9e81d79b34d05ab1b64f87/texml/audio-v43/s2.mp3</Play>
   <Pause length="16"/>
-  <Say language="es-MX">Cada trabajo que pierdo son como trescientos o cuatrocientos dólares. Sí me duele, la verdad. Por eso ando buscando algo que conteste por mí.</Say>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@6e08357d21fc8a439c9e81d79b34d05ab1b64f87/texml/audio-v43/s3.mp3</Play>
   <Pause length="14"/>
-  <Say language="es-MX">Soy Miguel Torres, de Torres Plumbing. Mi celular es este mismo número. ¿Me prepara la demo para escucharla?</Say>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@6e08357d21fc8a439c9e81d79b34d05ab1b64f87/texml/audio-v43/s4.mp3</Play>
   <Pause length="18"/>
-  <Say language="es-MX">Sí, perfecto. Muchas gracias.</Say>
+  <Play>https://cdn.jsdelivr.net/gh/aconllc/aconllc.github.io@6e08357d21fc8a439c9e81d79b34d05ab1b64f87/texml/audio-v43/s5.mp3</Play>
   <Pause length="12"/>
   <Hangup/>
 </Response>

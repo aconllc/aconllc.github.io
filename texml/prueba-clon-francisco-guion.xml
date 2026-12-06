@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="12"/>
+  <Say voice="Polly.Lupe" language="es-MX">Hola Ángela, soy Francisco Lozano. Estoy probando mi línea y quiero que me expliques cómo quedó mi plan de distribuidor y qué les ofrezco a mis clientes.</Say>
+  <Pause length="40"/>
+  <Say voice="Polly.Lupe" language="es-MX">Sí, empieza con mi plan.</Say>
+  <Pause length="60"/>
+  <Say voice="Polly.Lupe" language="es-MX">Ajá, te sigo. Continúa.</Say>
+  <Pause length="60"/>
+  <Say voice="Polly.Lupe" language="es-MX">Entendido. ¿Y qué les ofrezco a mis clientes?</Say>
+  <Pause length="70"/>
+  <Say voice="Polly.Lupe" language="es-MX">Bien. ¿Y cómo lo presento cuando hable con un prospecto?</Say>
+  <Pause length="70"/>
+  <Say voice="Polly.Lupe" language="es-MX">Sí, practiquemos. Yo te vendo: mire, con nuestra recepcionista ninguna llamada se queda sin contestar y ningún prospecto se enfría, porque el seguimiento sale solo.</Say>
+  <Pause length="55"/>
+  <Say voice="Polly.Lupe" language="es-MX">Perfecto, Ángela, me quedó claro. Muchas gracias, luego practicamos más.</Say>
+  <Pause length="20"/>
+  <Hangup/>
+</Response>

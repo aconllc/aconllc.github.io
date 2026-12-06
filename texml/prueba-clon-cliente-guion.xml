@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="13"/>
+  <Say voice="Polly.Lupe" language="es-MX">Hola, buenas tardes. El agua de mi casa deja mucho sarro en las llaves y quiero información sobre un sistema de agua.</Say>
+  <Pause length="15"/>
+  <Say voice="Polly.Lupe" language="es-MX">Me llamo Miguel Torres. Vivo aquí en El Paso.</Say>
+  <Pause length="14"/>
+  <Say voice="Polly.Lupe" language="es-MX">¿Y como cuánto cuesta un sistema de esos? Nomás quiero una idea del precio.</Say>
+  <Pause length="18"/>
+  <Say voice="Polly.Lupe" language="es-MX">Oiga, y otra cosa: ¿cuánto cobran ustedes por el servicio de recepcionista con inteligencia artificial? ¿Eso cómo se vende?</Say>
+  <Pause length="20"/>
+  <Say voice="Polly.Lupe" language="es-MX">Está bien, que me llame Francisco. Me queda bien mañana en la mañana, como a las diez.</Say>
+  <Pause length="16"/>
+  <Say voice="Polly.Lupe" language="es-MX">Perfecto, muchas gracias. Hasta luego.</Say>
+  <Pause length="10"/>
+  <Hangup/>
+</Response>

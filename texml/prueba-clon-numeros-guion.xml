@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Pause length="12"/>
+  <Say voice="Polly.Lupe" language="es-MX">Hola Ángela, soy Francisco Lozano. Una duda de números: si un cliente mío quiere un número nuevo, ¿cuánto le cobro? ¿Y si quiere conservar el número que ya tiene?</Say>
+  <Pause length="80"/>
+  <Say voice="Polly.Lupe" language="es-MX">¿Y puedes conseguir un número de México para un cliente que tiene negocio allá?</Say>
+  <Pause length="45"/>
+  <Say voice="Polly.Lupe" language="es-MX">Perfecto, Ángela, me quedó claro. Muchas gracias.</Say>
+  <Pause length="18"/>
+  <Hangup/>
+</Response>

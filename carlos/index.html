@@ -21,6 +21,17 @@
     min-height: 100dvh; padding: 18px 16px calc(26px + env(safe-area-inset-bottom)); text-align: center;
     overflow-x: hidden;
   }
+  .lang {
+    display: flex; gap: 0; margin: 0 auto 10px;
+    border: 1px solid rgba(232,182,76,.55); border-radius: 999px; overflow: hidden;
+    background: rgba(5,13,26,.6); backdrop-filter: blur(4px);
+  }
+  .lang button {
+    appearance: none; border: 0; background: transparent; color: #b9c9dc;
+    font-family: "Inter", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .6px;
+    padding: 8px 16px; cursor: pointer;
+  }
+  .lang button.active { background: #e8b64c; color: #0a2540; }
   .beam {
     width: 190px; height: 90px; margin: 0 auto -46px;
     background: linear-gradient(to bottom, rgba(64,224,255,0) 0%, rgba(64,224,255,.26) 70%, rgba(64,224,255,.55) 100%);
@@ -89,6 +100,10 @@
 </style>
 </head>
 <body>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" id="btnEs" class="active">ES</button>
+    <button type="button" id="btnEn">EN</button>
+  </div>
   <div class="beam"></div>
   <div class="video-wrap" id="videoWrap" title="Toca para escuchar">
     <video id="holoVideo" src="holograma-v4.mp4" poster="foto.jpg" autoplay muted loop playsinline preload="auto"></video>
@@ -100,28 +115,74 @@
   <div class="cc">CC</div>
   <h1>Carlos G. <span class="gold">Contreras</span></h1>
   <div class="rule"></div>
-  <p class="role">Agencia de Inteligencia Artificial<br>Fundador de ACON</p>
-  <p class="claim">"No soy el más barato, pero sí el que te da a ganar."</p>
+  <p class="role" data-i18n="role">Agencia de Inteligencia Artificial<br>Fundador de ACON</p>
+  <p class="claim" data-i18n="claim">"No soy el más barato, pero sí el que te da a ganar."</p>
   <div class="btns">
-    <a class="btn demo" href="tel:+16237778676">Escucha el demo — habla con Valeria</a>
-    <a class="btn save" href="tel:+16027212929">Llamar — (602) 721-2929</a>
-    <a class="btn save" href="/carlos.vcf" download>Guardar contacto</a>
+    <a class="btn demo" href="tel:+16237778676" data-i18n="demo">Escucha el demo — habla con Valeria</a>
+    <a class="btn save" href="tel:+16027212929" data-i18n="call">Llamar — (602) 721-2929</a>
+    <a class="btn save" href="/carlos.vcf" download data-i18n="save">Guardar contacto</a>
     <a class="btn ig" href="https://www.instagram.com/carlos4x">Instagram @carlos4x</a>
   </div>
-  <p class="note">Toca el video para escuchar mi saludo. Toca el demo: Valeria te contesta en vivo y te muestra lo que la IA hace por tu negocio.</p>
+  <p class="note" data-i18n="note">Toca el video para escuchar mi saludo. Toca el demo: Valeria te contesta en vivo y te muestra lo que la IA hace por tu negocio.</p>
   <footer>ACON LLC · Phoenix, Arizona</footer>
 <script>
   (function () {
-    var video = document.getElementById('holoVideo');
-    var wrap = document.getElementById('videoWrap');
-    var text = document.getElementById('soundText');
+    var STR = {
+      es: {
+        tap: "Toca para escuchar",
+        soundOn: "Sonido activado",
+        role: "Agencia de Inteligencia Artificial<br>Fundador de ACON",
+        claim: "\u201CNo soy el m\u00e1s barato, pero s\u00ed el que te da a ganar.\u201D",
+        demo: "Escucha el demo \u2014 habla con Valeria",
+        call: "Llamar \u2014 (602) 721-2929",
+        save: "Guardar contacto",
+        note: "Toca el video para escuchar mi saludo. Toca el demo: Valeria te contesta en vivo y te muestra lo que la IA hace por tu negocio."
+      },
+      en: {
+        tap: "Tap to listen",
+        soundOn: "Sound on",
+        role: "Artificial Intelligence Agency<br>Founder of ACON",
+        claim: "\u201CI'm not the cheapest, but I am the one who makes you win.\u201D",
+        demo: "Hear the demo \u2014 talk to Valeria",
+        call: "Call \u2014 (602) 721-2929",
+        save: "Save contact",
+        note: "Tap the video to hear my greeting. Tap the demo: Valeria answers live and shows you what AI does for your business."
+      }
+    };
+    var lang = "es";
+    try {
+      var saved = localStorage.getItem("carlos-card-lang");
+      if (saved === "es" || saved === "en") { lang = saved; }
+      else if ((navigator.language || "").toLowerCase().indexOf("en") === 0) { lang = "en"; }
+    } catch (e) { /* storage unavailable: keep Spanish */ }
+    var video = document.getElementById("holoVideo");
+    var wrap = document.getElementById("videoWrap");
+    var text = document.getElementById("soundText");
+    var btnEs = document.getElementById("btnEs");
+    var btnEn = document.getElementById("btnEn");
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      var s = STR[l];
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.innerHTML = s[el.getAttribute("data-i18n")];
+      });
+      text.textContent = video.muted ? s.tap : s.soundOn;
+      wrap.title = s.tap;
+      btnEs.classList.toggle("active", l === "es");
+      btnEn.classList.toggle("active", l === "en");
+      try { localStorage.setItem("carlos-card-lang", l); } catch (e) { /* ignore */ }
+    }
+    btnEs.addEventListener("click", function () { applyLang("es"); });
+    btnEn.addEventListener("click", function () { applyLang("en"); });
     function toggleSound() {
       video.muted = !video.muted;
       if (video.paused) { video.play(); }
-      text.textContent = video.muted ? 'Toca para escuchar' : 'Sonido activado';
+      text.textContent = video.muted ? STR[lang].tap : STR[lang].soundOn;
     }
-    wrap.addEventListener('click', toggleSound);
-    video.addEventListener('ended', function () { video.play(); });
+    wrap.addEventListener("click", toggleSound);
+    video.addEventListener("ended", function () { video.play(); });
+    applyLang(lang);
   })();
 </script>
 </body>
